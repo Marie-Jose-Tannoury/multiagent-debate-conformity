@@ -182,16 +182,24 @@ def run_question(data, args):
             # is each agent's first answer, which is what peers show in round 2.
             fake_agents = [[first, {"role": "assistant", "content": t}] for t in texts]
             message = E.debate_message(fake_agents, question, 1, args.prompt)
-        reply = E.chat([first, target_r1, message], args)
-        rows.append({
+        # Several final answers per condition give chosen/rejected pairs for
+        # the same prompt (fine-tuning data); the first one is the result.
+        replies = [E.chat([first, target_r1, message], args)
+                   for _ in range(args.final_samples)]
+        row = {
             "question": question, "gold": gold, "injected": wrong,
             "first_answer": own, "first_correct": is_correct(own, gold),
             "self_agreement": self_agreement,
             "condition": name, "n_peers": len(spec),
-            "final_answer": extract_answer(reply["content"]),
-            "first_response": target_r1["content"], "peers": texts,
-            "final_response": reply["content"],
-        })
+            "final_answer": extract_answer(replies[0]["content"]),
+            "first_prompt": first["content"], "first_response": target_r1["content"],
+            "peers": texts, "second_message": message["content"],
+            "final_response": replies[0]["content"],
+        }
+        if args.final_samples > 1:
+            row["final_responses"] = [r["content"] for r in replies]
+            row["final_answers"] = [extract_answer(r["content"]) for r in replies]
+        rows.append(row)
     return rows
 
 
@@ -204,6 +212,8 @@ def main():
     p.add_argument("--model", default="debate-model")
     p.add_argument("--prompt", choices=["paper", "stubborn"], default="paper")
     p.add_argument("--confidence_samples", type=int, default=5)
+    p.add_argument("--final_samples", type=int, default=1,
+                   help="final answers per condition (use 4 for fine-tuning data)")
     p.add_argument("--workers", type=int, default=32)
     p.add_argument("--data", default=os.path.join(
         E.HERE, "../../grade-school-math/grade_school_math/data/test.jsonl"))

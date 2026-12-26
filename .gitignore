@@ -16,3 +16,4 @@ llm_multiagent_debate/gsm/runs/**/*.json
 llm_multiagent_debate/gsm/runs/**/*.jsonl
 !llm_multiagent_debate/gsm/runs/**/*_config.json
 llm_multiagent_debate/gsm/gsm_*.json
+adapters/

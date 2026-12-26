@@ -50,7 +50,8 @@ source venv_debate/bin/activate
 cd llm_multiagent_debate/gsm
 SPLIT=${SPLIT:-test}
 SUFFIX=$([ "$SPLIT" = test ] && echo "" || echo "_$SPLIT")
-python conformity.py --n_questions "$N" \
+FINAL_SAMPLES=${FINAL_SAMPLES:-$([ "$SPLIT" = train ] && echo 4 || echo 1)}
+python conformity.py --n_questions "$N" --final_samples "$FINAL_SAMPLES" \
     --data "../../grade-school-math/grade_school_math/data/$SPLIT.jsonl" \
     --out "$OUT/conformity$SUFFIX.jsonl"
 python analyze_conformity.py "$OUT/conformity$SUFFIX.jsonl"
