@@ -1,86 +1,85 @@
-# ACE Color Correction Implementation
+# Conformity in Multi-Agent LLM Debate
 
-This project implements the Automatic Color Equalization (ACE) algorithm for unsupervised image enhancement, based on the research paper "A new algorithm for unsupervised global and local color correction" by Daniele Marini, Alessandro Rizzi, and Carlo Gatta (2002). It was developed as part of the IMA201 course at Télécom Paris.
+Deep Learning course project (CentraleSupélec, 2026–2027).
 
-## Course Information
+This project reproduces **Du et al., *Improving Factuality and Reasoning in
+Language Models through Multiagent Debate* (ICML 2024)** with open models,
+tests its main claims, and studies **conformity**: when and why debating
+agents abandon correct answers to agree with their peers.
 
-- **Course:** IMA201
-- **Institution:** Télécom Paris
-- **Date:** November 14, 2023
-- **Supervisor:** Christophe Kervazo
-
-## Project Team
-
-- Adnane El Bouhali
-- Nourelhouda klich
+- Paper: https://arxiv.org/abs/2305.14325
+- Original code (basis of `llm_multiagent_debate/`): https://github.com/composable-models/llm_multiagent_debate
 
 ## Overview
 
-ACE is an algorithm for automatic color correction in digital images. It's based on a computational model of human vision and combines two basic global equalization mechanisms: "White Patch" and "Gray World". The algorithm performs local filtering by considering the spatial color distribution in the image.
+1. **Reproduction.** The paper's GSM8K debate, run with open models
+   (Qwen2.5 1.5B/3B/7B-Instruct, Phi-3.5-mini-instruct) served locally with vLLM
+   instead of `gpt-3.5-turbo`.
+2. **Testing the paper's claims** on 500 GSM8K test questions:
+   - debate vs single agent vs majority vote, including **voting at equal
+     compute** (as many independent answers as the debate generates);
+   - a **self-correction control** (one agent revising its own answer for the
+     same number of rounds);
+   - more agents (1–5) and more rounds (up to 4);
+   - "stubborn" prompts that tell agents to keep their answer unless shown a mistake;
+   - debates mixing two model families.
+3. **Controlled conformity experiments.** A target agent answers alone, then
+   sees *fabricated* peer solutions whose answer, number, tone and source we
+   control (15 conditions, including a noise control with solutions to other
+   questions, and pressure from a user instead of an agent). We also measure
+   the agent's confidence beforehand, to test whether it gives in more when unsure.
+4. **Fine-tuning against conformity** (in progress): DPO on preference pairs
+   built from conformity runs on GSM8K *training* questions.
 
-## Features
+## Repository layout
 
-- Spatial chromatic adjustment
-- Dynamic tone reproduction scaling
-- Color constancy
-- Brightness constancy and dynamic modification
-- Contrast modification (both global and local)
+```
+setup_env.sh                 one-time setup (repos, environments, model download)
+run_debate.slurm             paper's original script (gen_gsm.py + eval_gsm.py)
+run_experiments.slurm        debate experiments (agents, rounds, voting, self-correction)
+run_conformity.slurm         controlled conformity experiment (SPLIT=train for DPO data)
+run_stubborn.slurm           debate + conformity with the stubborn prompt
+run_mixed.slurm              mixed-model debate (Qwen2.5-3B + Phi-3.5-mini on one GPU)
+submit_more.sh               queues the Phi, stubborn, mixed and training-data jobs
 
-## Implementation Details
+llm_multiagent_debate/gsm/
+  gen_gsm.py, eval_gsm.py    paper's code, minimally modified (see below)
+  experiments.py             configurable debate runner (paper's exact prompts)
+  conformity.py              controlled conformity experiment
+  analyze_debate.py          baselines, per-round accuracy, answer transitions
+  analyze_conformity.py      conformity / correction rates, by condition and confidence
+  runs/<model>/              results (raw outputs not tracked; summaries are)
+```
 
-The implementation includes:
+## Changes to the paper's code
 
-1. Different r(·) functions:
-   - Linear
-   - Signum
-   - Saturation
+`gen_gsm.py`:
+1. Points the OpenAI client to the local vLLM server (`openai.api_base`, `openai.api_key`).
+2. Model name `gpt-3.5-turbo-0301` → `debate-model` (the name vLLM serves).
+3. Dataset path → the local GSM8K copy.
+4. `temperature=1.0` set explicitly (the OpenAI default the paper relied on).
+5. Removed a leftover debugger breakpoint (`pdb.set_trace()`) at the end.
 
-2. Various distance functions d(·):
-   - Euclidean
-   - Inverse exponential
-   - Manhattan
-   - Maximum
+`eval_gsm.py`: reads `gsm_3_2.json`, the file `gen_gsm.py` actually writes.
 
-3. Two scaling methods for dynamic tone reproduction:
-   - Linear scaling
-   - Gray World White Patch scaling
+`experiments.py` and `conformity.py` import the paper's prompt functions and
+initial prompt directly from `gen_gsm.py`, so all experiments use the paper's
+wording. They differ from `gen_gsm.py` only in running questions in parallel,
+capping answer length, and recording API errors instead of crashing.
 
-## Results
+## Running
 
-The implementation successfully improves color correction in images, enhancing details and overall visual perception. It demonstrates effectiveness in:
+Developed on the Télécom Paris GPU cluster (Slurm, RTX 3090, Python 3.11).
 
-- Adjusting brightness based on original image conditions
-- Maintaining color consistency under different lighting conditions
-- Modifying both global and local contrast
+```bash
+bash setup_env.sh                       # once, on the login node
+sbatch run_experiments.slurm            # default model: Qwen2.5-7B-Instruct
+sbatch --export=ALL,MODEL=Qwen/Qwen2.5-3B-Instruct run_conformity.slurm
+```
 
-## Usage
+Analysis (no GPU needed), from `llm_multiagent_debate/gsm`:
 
-This project is implemented as a Jupyter notebook. To use it:
-
-1. Ensure you have Jupyter Notebook installed on your system.
-2. Clone this repository to your local machine.
-3. Navigate to the project directory.
-4. Launch Jupyter Notebook
-5. Open the notebook file (e.g., `ACE_implementation.ipynb`).
-6. Run the cells in order to execute the ACE algorithm.
-
-Note: The "content" folder in the project directory contains all the images used for testing and demonstration.
-
-## Dependencies
-
-Ensure you have the following Python libraries installed:
-
-- numpy
-- matplotlib
-- scipy
-- Pillow
-- opencv-python
-
-## Acknowledgements
-
-We would like to thank our course supervisor, Christophe Kervazo, for his guidance throughout this project.
-
-## References
-
-1. Daniele Marini, Alessandro Rizzi, Carlo Gatta. "A new algorithm for unsupervised global and local color correction." (2002)
-2. Pascal Getreuer. "A new algorithm for unsupervised global and local color correction." IPOL Journal, 2 (2012)
+```bash
+python analyze_debate.py runs/Qwen2.5-7B-Instruct/debate_a3_r4.json
+python analyze_conformity.py runs/Qwen2.5-7B-Instruct/conformity.jsonl
+```
