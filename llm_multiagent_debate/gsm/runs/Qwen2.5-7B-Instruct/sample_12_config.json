@@ -1,0 +1,16 @@
+{
+  "mode": "sample",
+  "agents": 12,
+  "rounds": 2,
+  "n_questions": 500,
+  "seed": 0,
+  "temperature": 1.0,
+  "max_tokens": 1024,
+  "model": "debate-model",
+  "prompt": "paper",
+  "mix": "",
+  "workers": 32,
+  "data": "/home/infres/tannoury-25/debate_project/llm_multiagent_debate/gsm/../../grade-school-math/grade_school_math/data/test.jsonl",
+  "out": "runs/Qwen2.5-7B-Instruct/sample_12.json",
+  "agent_models": null
+}

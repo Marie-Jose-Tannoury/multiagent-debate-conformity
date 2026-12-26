@@ -12,7 +12,8 @@
 
 MODEL=${MODEL:-Qwen/Qwen2.5-7B-Instruct}
 N=${N:-500}                      # questions per experiment
-PORT=${PORT:-8000}
+PORT=${PORT:-$((20000 + SLURM_JOB_ID % 20000))}   # unique per job: jobs can share a node
+export OPENAI_API_BASE="http://localhost:$PORT/v1"
 WORK=${WORK:-$HOME/debate_project}
 TAG=$(basename "$MODEL")
 OUT="runs/$TAG"
@@ -31,13 +32,20 @@ vllm serve "$MODEL" \
 SERVER_PID=$!
 deactivate
 
+echo "Job $SLURM_JOB_ID on $(hostname), port $PORT"
+nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader
 for i in $(seq 1 90); do
-    if curl -s "localhost:$PORT/v1/models" > /dev/null; then break; fi
+    if ! kill -0 $SERVER_PID 2>/dev/null; then
+        echo "vLLM server crashed. Last lines of logs/vllm_${SLURM_JOB_ID}.log:"
+        tail -n 40 "logs/vllm_${SLURM_JOB_ID}.log"; exit 1
+    fi
+    if curl -sf "localhost:$PORT/v1/models" > /dev/null; then break; fi
     sleep 10
 done
-if ! curl -s "localhost:$PORT/v1/models" > /dev/null; then
-    echo "vLLM server did not start; see logs/vllm_${SLURM_JOB_ID}.log"
-    kill $SERVER_PID; exit 1
+# The server must answer AND be serving the expected model.
+if ! curl -sf "localhost:$PORT/v1/models" | grep -q "$MODEL"; then
+    echo "Server on port $PORT is not serving $MODEL; see logs/vllm_${SLURM_JOB_ID}.log"
+    curl -s "localhost:$PORT/v1/models"; kill $SERVER_PID; exit 1
 fi
 echo "Server ready with $MODEL"
 

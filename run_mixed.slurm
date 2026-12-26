@@ -24,22 +24,32 @@ start_server() {  # model, name, port, memory share, max context
     vllm serve "$1" --served-model-name "$2" --port "$3" \
         --gpu-memory-utilization "$4" --max-model-len "$5" \
         > "logs/vllm_${SLURM_JOB_ID}_$2.log" 2>&1 &
-    PIDS="$PIDS $!"
+    local pid=$!
+    PIDS="$PIDS $pid"
     for i in $(seq 1 90); do
-        if curl -s "localhost:$3/v1/models" > /dev/null; then return 0; fi
+        if ! kill -0 $pid 2>/dev/null; then
+            echo "Server $2 crashed:"; tail -n 40 "logs/vllm_${SLURM_JOB_ID}_$2.log"
+            kill $PIDS 2>/dev/null; exit 1
+        fi
+        if curl -sf "localhost:$3/v1/models" | grep -q "$1"; then return 0; fi
         sleep 10
     done
     echo "Server $2 did not start; see logs/vllm_${SLURM_JOB_ID}_$2.log"
     kill $PIDS; exit 1
 }
-start_server Qwen/Qwen2.5-3B-Instruct qwen 8000 0.35 16384
-start_server microsoft/Phi-3.5-mini-instruct phi 8001 0.55 12288
+# Unique ports per job, since jobs can share a node
+PORT_Q=$((20000 + (SLURM_JOB_ID % 10000) * 2))
+PORT_P=$((PORT_Q + 1))
+echo "Job $SLURM_JOB_ID on $(hostname), ports $PORT_Q / $PORT_P"
+nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader
+start_server Qwen/Qwen2.5-3B-Instruct qwen $PORT_Q 0.35 16384
+start_server microsoft/Phi-3.5-mini-instruct phi $PORT_P 0.55 12288
 deactivate
 echo "Both servers ready"
 
 # 2. Experiments: 3 agents, 4 rounds; each agent is served by the model named
-Q=qwen@http://localhost:8000/v1
-P=phi@http://localhost:8001/v1
+Q=qwen@http://localhost:$PORT_Q/v1
+P=phi@http://localhost:$PORT_P/v1
 source venv_debate/bin/activate
 cd llm_multiagent_debate/gsm
 run() { python experiments.py --n_questions "$N" --mode debate --agents 3 --rounds 4 "$@"; }

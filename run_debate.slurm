@@ -14,7 +14,8 @@
 #SBATCH --output=logs/%x_%j.out
 
 MODEL=${MODEL:-Qwen/Qwen2.5-7B-Instruct}
-PORT=${PORT:-8000}
+PORT=${PORT:-$((20000 + SLURM_JOB_ID % 20000))}   # unique per job: jobs can share a node
+export OPENAI_API_BASE="http://localhost:$PORT/v1"
 WORK=${WORK:-$HOME/debate_project}
 cd "$WORK"
 module load python/3.11.13
@@ -32,20 +33,29 @@ SERVER_PID=$!
 deactivate
 
 # 2. Wait until the server answers (give up after 15 minutes).
+echo "Job $SLURM_JOB_ID on $(hostname), port $PORT"
+nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader
 for i in $(seq 1 90); do
-    if curl -s "localhost:$PORT/v1/models" > /dev/null; then break; fi
+    if ! kill -0 $SERVER_PID 2>/dev/null; then
+        echo "vLLM server crashed. Last lines of logs/vllm_${SLURM_JOB_ID}.log:"
+        tail -n 40 "logs/vllm_${SLURM_JOB_ID}.log"; exit 1
+    fi
+    if curl -sf "localhost:$PORT/v1/models" > /dev/null; then break; fi
     sleep 10
 done
-if ! curl -s "localhost:$PORT/v1/models" > /dev/null; then
-    echo "vLLM server did not start; see logs/vllm_${SLURM_JOB_ID}.log"
-    kill $SERVER_PID; exit 1
+# The server must answer AND be serving the expected model.
+if ! curl -sf "localhost:$PORT/v1/models" | grep -q "$MODEL"; then
+    echo "Server on port $PORT is not serving $MODEL; see logs/vllm_${SLURM_JOB_ID}.log"
+    curl -s "localhost:$PORT/v1/models"; kill $SERVER_PID; exit 1
 fi
 echo "Server ready with $MODEL"
 
 # 3. Run the paper's code unchanged except for the edits listed in the README.
 source venv_debate/bin/activate
 cd llm_multiagent_debate/gsm
-python gen_gsm.py
+# gen_gsm.py has port 8000 written in; run it on a copy pointing to this job's port
+sed "s#localhost:8000#localhost:$PORT#" gen_gsm.py > "gen_gsm_$SLURM_JOB_ID.py"
+python "gen_gsm_$SLURM_JOB_ID.py" && rm "gen_gsm_$SLURM_JOB_ID.py"
 python eval_gsm.py
 
 kill $SERVER_PID
