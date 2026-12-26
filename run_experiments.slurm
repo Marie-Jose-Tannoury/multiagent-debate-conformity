@@ -1,0 +1,64 @@
+#!/bin/bash
+# Runs a batch of debate experiments with one model, loading it only once.
+# Submit with:   sbatch run_experiments.slurm
+# Other model:   sbatch --export=ALL,MODEL=meta-llama/Llama-3.1-8B-Instruct run_experiments.slurm
+#SBATCH --job-name=debate-exp
+#SBATCH --partition=3090
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=12:00:00
+#SBATCH --output=logs/%x_%j.out
+
+MODEL=${MODEL:-Qwen/Qwen2.5-7B-Instruct}
+N=${N:-500}                      # questions per experiment
+PORT=${PORT:-8000}
+WORK=${WORK:-$HOME/debate_project}
+TAG=$(basename "$MODEL")
+OUT="runs/$TAG"
+cd "$WORK"
+module load python/3.11.13
+
+# 1. Model server. 16k context: with 5 agents and several rounds, the
+#    conversations get long because each agent reads everyone's answers.
+source venv_vllm/bin/activate
+vllm serve "$MODEL" \
+    --served-model-name debate-model \
+    --port "$PORT" \
+    --max-model-len 16384 \
+    --gpu-memory-utilization 0.90 \
+    > "logs/vllm_${SLURM_JOB_ID}.log" 2>&1 &
+SERVER_PID=$!
+deactivate
+
+for i in $(seq 1 90); do
+    if curl -s "localhost:$PORT/v1/models" > /dev/null; then break; fi
+    sleep 10
+done
+if ! curl -s "localhost:$PORT/v1/models" > /dev/null; then
+    echo "vLLM server did not start; see logs/vllm_${SLURM_JOB_ID}.log"
+    kill $SERVER_PID; exit 1
+fi
+echo "Server ready with $MODEL"
+
+# 2. Experiments. Each saves its own file, so a crash or timeout midway
+#    keeps everything finished before it.
+source venv_debate/bin/activate
+cd llm_multiagent_debate/gsm
+run() { python experiments.py --n_questions "$N" "$@"; }
+
+# Main setting, extended to 4 rounds (rounds 1-2 reproduce the paper;
+# rounds 3-4 test "more rounds help")
+run --mode debate --agents 3 --rounds 4 --out "$OUT/debate_a3_r4.json"
+# Reflection / self-correction control: one agent revising its own answer
+run --mode debate --agents 1 --rounds 4 --out "$OUT/debate_a1_r4.json"
+# Compute-matched voting: 12 independent answers = as many generations as
+# 3 agents x 4 rounds, so voting and debate can be compared at equal cost
+run --mode sample --agents 12 --out "$OUT/sample_12.json"
+# Number of agents (paper: "more agents help")
+run --mode debate --agents 2 --rounds 3 --out "$OUT/debate_a2_r3.json"
+run --mode debate --agents 4 --rounds 3 --out "$OUT/debate_a4_r3.json"
+run --mode debate --agents 5 --rounds 3 --out "$OUT/debate_a5_r3.json"
+
+kill $SERVER_PID
+echo "All experiments done; results in $WORK/llm_multiagent_debate/gsm/$OUT"
