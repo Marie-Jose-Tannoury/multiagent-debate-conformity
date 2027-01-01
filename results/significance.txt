@@ -1,0 +1,107 @@
+Paired tests on the same questions. diff = A - B in accuracy points,
+[95% bootstrap CI]; p = exact McNemar test. * p<0.05, ** p<0.01, *** p<0.001
+
+== Phi-3.5-mini-instruct
+  A debate (12 calls) vs B vote of 12         82.0 vs  84.0   diff  -2.0  [ -5.0,  +1.0]   only A  22 / only B  32   p = 0.22 n.s.
+  A debate vs B single agent                  82.0 vs  76.6   diff  +5.4  [ +2.4,  +8.4]   only A  44 / only B  17   p = 0.00073 ***
+  A debate vs B vote of round 1 (3 answers)   82.0 vs  79.8   diff  +2.2  [ -0.4,  +4.8]   only A  27 / only B  16   p = 0.126 n.s.
+  A debate vs B self-reflection               82.0 vs  78.4   diff  +3.6  [ +0.0,  +7.2]   only A  50 / only B  32   p = 0.0598 n.s.
+
+== Qwen2.5-1.5B-Instruct
+  A debate (12 calls) vs B vote of 12         74.0 vs  78.4   diff  -4.4  [ -7.8,  -0.8]   only A  30 / only B  52   p = 0.0198 *
+  A debate vs B single agent                  74.0 vs  61.2   diff +12.8  [ +8.8, +16.8]   only A  88 / only B  24   p = 8.99e-10 ***
+  A debate vs B vote of round 1 (3 answers)   74.0 vs  69.0   diff  +5.0  [ +1.6,  +8.4]   only A  51 / only B  26   p = 0.00587 **
+  A debate vs B self-reflection               74.0 vs  65.6   diff  +8.4  [ +4.4, +12.4]   only A  74 / only B  32   p = 5.54e-05 ***
+  A stubborn debate vs B debate               73.8 vs  74.0   diff  -0.2  [ -3.8,  +3.4]   only A  41 / only B  42   p = 1 n.s.
+
+== Qwen2.5-1.5B-Instruct-dpo
+  A debate (12 calls) vs B vote of 12         79.8 vs  80.8   diff  -1.0  [ -4.2,  +2.2]   only A  32 / only B  37   p = 0.63 n.s.
+  A debate vs B single agent                  79.8 vs  66.2   diff +13.6  [ +9.8, +17.6]   only A  89 / only B  21   p = 3.77e-11 ***
+  A debate vs B vote of round 1 (3 answers)   79.8 vs  71.8   diff  +8.0  [ +4.8, +11.4]   only A  57 / only B  17   p = 3.4e-06 ***
+  A debate vs B self-reflection               79.8 vs  68.2   diff +11.6  [ +7.8, +15.6]   only A  83 / only B  25   p = 1.88e-08 ***
+
+== Qwen2.5-1.5B-Instruct-dpo_accept05
+  A debate vs B single agent                  78.4 vs  66.4   diff +12.0  [ +8.2, +15.8]   only A  80 / only B  20   p = 1.12e-09 ***
+  A debate vs B vote of round 1 (3 answers)   78.4 vs  72.2   diff  +6.2  [ +3.0,  +9.4]   only A  50 / only B  19   p = 0.000244 ***
+  A debate vs B self-reflection               78.4 vs  71.2   diff  +7.2  [ +3.4, +11.0]   only A  69 / only B  33   p = 0.000469 ***
+
+== Qwen2.5-1.5B-Instruct-dpo_accept2
+  A debate (12 calls) vs B vote of 12         78.8 vs  81.8   diff  -3.0  [ -6.2,  +0.2]   only A  26 / only B  41   p = 0.0864 n.s.
+  A debate vs B single agent                  78.8 vs  66.8   diff +12.0  [ +8.2, +15.8]   only A  80 / only B  20   p = 1.12e-09 ***
+  A debate vs B vote of round 1 (3 answers)   78.8 vs  73.6   diff  +5.2  [ +2.0,  +8.6]   only A  49 / only B  23   p = 0.00294 **
+  A debate vs B self-reflection               78.8 vs  68.4   diff +10.4  [ +6.6, +14.2]   only A  76 / only B  24   p = 1.81e-07 ***
+
+== Qwen2.5-1.5B-Instruct-dpo_acceptonly
+  A debate vs B single agent                  75.4 vs  62.4   diff +13.0  [ +9.2, +16.6]   only A  82 / only B  17   p = 2.18e-11 ***
+  A debate vs B vote of round 1 (3 answers)   75.4 vs  68.2   diff  +7.2  [ +4.0, +10.4]   only A  53 / only B  17   p = 1.92e-05 ***
+  A debate vs B self-reflection               75.4 vs  66.0   diff  +9.4  [ +5.4, +13.4]   only A  79 / only B  32   p = 9.45e-06 ***
+
+== Qwen2.5-1.5B-Instruct-dpo_hold
+  A debate vs B single agent                  76.4 vs  67.6   diff  +8.8  [ +5.2, +12.4]   only A  68 / only B  24   p = 4.94e-06 ***
+  A debate vs B vote of round 1 (3 answers)   76.4 vs  73.4   diff  +3.0  [ -0.2,  +6.2]   only A  42 / only B  27   p = 0.0912 n.s.
+  A debate vs B self-reflection               76.4 vs  70.0   diff  +6.4  [ +2.4, +10.4]   only A  67 / only B  35   p = 0.00199 **
+
+== Qwen2.5-1.5B-Instruct-dpo_lr5e5
+  A debate vs B single agent                  73.4 vs  61.0   diff +12.4  [ +9.0, +15.8]   only A  75 / only B  13   p = 9.33e-12 ***
+  A debate vs B vote of round 1 (3 answers)   73.4 vs  67.2   diff  +6.2  [ +3.0,  +9.4]   only A  48 / only B  17   p = 0.000152 ***
+  A debate vs B self-reflection               73.4 vs  65.8   diff  +7.6  [ +4.0, +11.4]   only A  66 / only B  28   p = 0.000111 ***
+
+== Qwen2.5-1.5B-Instruct-maft
+  A debate (12 calls) vs B vote of 12         73.2 vs  72.8   diff  +0.4  [ -2.8,  +3.6]   only A  36 / only B  34   p = 0.905 n.s.
+  A debate vs B single agent                  73.2 vs  55.8   diff +17.4  [+13.4, +21.4]   only A 103 / only B  16   p = 9.55e-17 ***
+  A debate vs B vote of round 1 (3 answers)   73.2 vs  63.0   diff +10.2  [ +6.6, +13.8]   only A  71 / only B  20   p = 7.25e-08 ***
+
+== Qwen2.5-1.5B-Instruct-rep2
+  A debate (12 calls) vs B vote of 12         71.6 vs  77.4   diff  -5.8  [ -9.4,  -2.2]   only A  28 / only B  57   p = 0.00219 **
+  A debate vs B single agent                  71.6 vs  63.0   diff  +8.6  [ +4.4, +12.8]   only A  82 / only B  39   p = 0.000115 ***
+  A debate vs B vote of round 1 (3 answers)   71.6 vs  67.6   diff  +4.0  [ +0.4,  +7.6]   only A  53 / only B  33   p = 0.0399 *
+
+== Qwen2.5-1.5B-Instruct-sft
+  A debate (12 calls) vs B vote of 12         73.2 vs  71.6   diff  +1.6  [ -2.0,  +5.2]   only A  47 / only B  39   p = 0.451 n.s.
+  A debate vs B single agent                  73.2 vs  61.4   diff +11.8  [ +7.6, +16.0]   only A  90 / only B  31   p = 7.48e-08 ***
+  A debate vs B vote of round 1 (3 answers)   73.2 vs  66.0   diff  +7.2  [ +3.4, +11.0]   only A  68 / only B  32   p = 0.000409 ***
+  A debate vs B self-reflection               73.2 vs  62.8   diff +10.4  [ +6.2, +14.8]   only A  88 / only B  36   p = 3.39e-06 ***
+
+== Qwen2.5-3B-Instruct
+  A debate (12 calls) vs B vote of 12         88.4 vs  88.8   diff  -0.4  [ -2.8,  +2.0]   only A  17 / only B  19   p = 0.868 n.s.
+  A debate vs B single agent                  88.4 vs  84.2   diff  +4.2  [ +1.6,  +6.8]   only A  34 / only B  13   p = 0.00309 **
+  A debate vs B vote of round 1 (3 answers)   88.4 vs  87.6   diff  +0.8  [ -1.4,  +3.0]   only A  17 / only B  13   p = 0.585 n.s.
+  A debate vs B self-reflection               88.4 vs  84.8   diff  +3.6  [ +0.8,  +6.4]   only A  34 / only B  16   p = 0.0153 *
+  A stubborn debate vs B debate               87.2 vs  88.4   diff  -1.2  [ -3.6,  +1.2]   only A  15 / only B  21   p = 0.405 n.s.
+
+== Qwen2.5-3B-Instruct-dpo
+  A debate (12 calls) vs B vote of 12         87.6 vs  90.0   diff  -2.4  [ -4.8,  +0.2]   only A  15 / only B  27   p = 0.0884 n.s.
+  A debate vs B single agent                  87.6 vs  85.6   diff  +2.0  [ -0.6,  +4.6]   only A  26 / only B  16   p = 0.164 n.s.
+  A debate vs B vote of round 1 (3 answers)   87.6 vs  86.8   diff  +0.8  [ -1.6,  +3.2]   only A  21 / only B  17   p = 0.627 n.s.
+  A debate vs B self-reflection               87.6 vs  83.6   diff  +4.0  [ +0.8,  +7.2]   only A  44 / only B  24   p = 0.0205 *
+
+== Qwen2.5-7B-Instruct
+  A debate (12 calls) vs B vote of 12         92.2 vs  92.6   diff  -0.4  [ -1.8,  +1.0]   only A   5 / only B   7   p = 0.774 n.s.
+  A debate vs B single agent                  92.2 vs  90.2   diff  +2.0  [ +0.4,  +3.6]   only A  13 / only B   3   p = 0.0213 *
+  A debate vs B vote of round 1 (3 answers)   92.2 vs  92.4   diff  -0.2  [ -1.0,  +0.6]   only A   2 / only B   3   p = 1 n.s.
+  A debate vs B self-reflection               92.2 vs  90.2   diff  +2.0  [ -0.2,  +4.2]   only A  22 / only B  12   p = 0.121 n.s.
+  A stubborn debate vs B debate               91.2 vs  92.2   diff  -1.0  [ -3.0,  +1.0]   only A  10 / only B  15   p = 0.424 n.s.
+
+== Qwen2.5-7B-Instruct-gsmhard
+  A debate (12 calls) vs B vote of 12         56.4 vs  60.0   diff  -3.6  [ -6.0,  -1.2]   only A   9 / only B  27   p = 0.00393 **
+  A debate vs B single agent                  56.4 vs  56.6   diff  -0.2  [ -2.6,  +2.2]   only A  19 / only B  20   p = 1 n.s.
+  A debate vs B vote of round 1 (3 answers)   56.4 vs  58.2   diff  -1.8  [ -4.0,  +0.4]   only A  11 / only B  20   p = 0.15 n.s.
+  A debate vs B self-reflection               56.4 vs  55.2   diff  +1.2  [ -1.8,  +4.4]   only A  34 / only B  28   p = 0.526 n.s.
+
+== Fine-tuning (A fine-tuned vs B base model)
+  1.5B dpo: debate vs base debate             79.8 vs  74.0   diff  +5.8  [ +2.4,  +9.2]   only A  54 / only B  25   p = 0.00147 **
+  1.5B dpo: vote vs base vote                 80.8 vs  78.4   diff  +2.4  [ +0.0,  +4.8]   only A  26 / only B  14   p = 0.0807 n.s.
+  1.5B dpo: debate vs base vote               79.8 vs  78.4   diff  +1.4  [ -2.2,  +5.0]   only A  44 / only B  37   p = 0.505 n.s.
+  1.5B dpo: debate vs its own vote            79.8 vs  80.8   diff  -1.0  [ -4.2,  +2.2]   only A  32 / only B  37   p = 0.63 n.s.
+  1.5B sft: debate vs base debate             73.2 vs  74.0   diff  -0.8  [ -4.6,  +3.0]   only A  45 / only B  49   p = 0.757 n.s.
+  1.5B sft: vote vs base vote                 71.6 vs  78.4   diff  -6.8  [-10.0,  -3.6]   only A  18 / only B  52   p = 5.85e-05 ***
+  1.5B sft: debate vs base vote               73.2 vs  78.4   diff  -5.2  [ -8.6,  -1.8]   only A  27 / only B  53   p = 0.00487 **
+  1.5B sft: debate vs its own vote            73.2 vs  71.6   diff  +1.6  [ -2.0,  +5.2]   only A  47 / only B  39   p = 0.451 n.s.
+  1.5B dpo_accept2: debate vs base debate     78.8 vs  74.0   diff  +4.8  [ +1.2,  +8.4]   only A  54 / only B  30   p = 0.0116 *
+  1.5B dpo_accept2: vote vs base vote         81.8 vs  78.4   diff  +3.4  [ +0.4,  +6.4]   only A  38 / only B  21   p = 0.0363 *
+  1.5B dpo_accept2: debate vs base vote       78.8 vs  78.4   diff  +0.4  [ -3.0,  +3.8]   only A  39 / only B  37   p = 0.909 n.s.
+  1.5B dpo_accept2: debate vs its own vote    78.8 vs  81.8   diff  -3.0  [ -6.2,  +0.2]   only A  26 / only B  41   p = 0.0864 n.s.
+  3B dpo: debate vs base debate               87.6 vs  88.4   diff  -0.8  [ -3.4,  +1.8]   only A  20 / only B  24   p = 0.652 n.s.
+  3B dpo: vote vs base vote                   90.0 vs  88.8   diff  +1.2  [ -0.4,  +3.0]   only A  12 / only B   6   p = 0.238 n.s.
+  3B dpo: debate vs base vote                 87.6 vs  88.8   diff  -1.2  [ -3.8,  +1.4]   only A  19 / only B  25   p = 0.451 n.s.
+  3B dpo: debate vs its own vote              87.6 vs  90.0   diff  -2.4  [ -4.8,  +0.2]   only A  15 / only B  27   p = 0.0884 n.s.

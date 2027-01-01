@@ -1,0 +1,19 @@
+Factual accuracy = facts confirmed / (confirmed + contradicted), as in the paper.
+
+################ runs/Qwen2.5-3B-Instruct-bio/debate_a1_r4.json   (reflection, 100 people)
+  Self-reflection (final)       17.6 +/- 1.4   (729 facts)
+  biographies skipped as 'unknown person': 0; judge errors: 0
+
+################ runs/Qwen2.5-3B-Instruct-bio/debate_a3_r4.json   (debate, 100 people)
+  Single agent                  17.8 +/- 1.5   (684 facts)
+  Debate (final)                19.1 +/- 0.8   (2358 facts)
+  biographies skipped as 'unknown person': 0; judge errors: 0
+
+################ runs/Qwen2.5-3B-Instruct-bio/sample_12.json   (sample, 100 people)
+  Single agent                  16.5 +/- 0.8   (2043 facts)
+  biographies skipped as 'unknown person': 0; judge errors: 0
+
+################ runs/Qwen2.5-3B-Instruct-bio/usc_12.json   (usc, 100 people)
+  USC: best of 12 samples       18.7 +/- 1.5   (680 facts)
+  biographies skipped as 'unknown person': 0; judge errors: 0
+

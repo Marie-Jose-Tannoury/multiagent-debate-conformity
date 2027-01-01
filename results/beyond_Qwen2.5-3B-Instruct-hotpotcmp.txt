@@ -1,0 +1,23 @@
+Exact match (EM) and F1 in %. Vote = most frequent normalised answer.
+
+################ runs/Qwen2.5-3B-Instruct-hotpotcmp/debate_split_a3_r4.json   (debate, evidence split, 3 agents, 500 questions)
+  answers that could not be extracted: 98
+  Single agent (round 1)      EM 28.2 +/- 1.6
+  Round 1: agents EM 28.2   vote EM 30.0   vote F1 34.3   vote contains-gold 31.2
+  Round 2: agents EM 38.8   vote EM 39.4   vote F1 46.1   vote contains-gold 40.6
+  Round 3: agents EM 40.3   vote EM 40.6   vote F1 48.2   vote contains-gold 43.0
+  Round 4: agents EM 37.9   vote EM 41.0   vote F1 47.6   vote contains-gold 43.4
+    [comparison n=500] EM 41.0  F1 47.6  contains-gold 43.4   (round-1 vote EM 30.0)
+  Debate (final vote)         EM 41.0 +/- 2.2   F1 47.6   contains-gold 43.4
+
+################ runs/Qwen2.5-3B-Instruct-hotpotcmp/sample_split_12.json   (sample, evidence split, 12 agents, 500 questions)
+  answers that could not be extracted: 0
+  Single agent (round 1)      EM 29.4 +/- 1.4
+    [comparison n=500] EM 41.4  F1 47.0  contains-gold 42.0
+  Vote of 12 answers          EM 41.4 +/- 2.2   F1 47.0   contains-gold 42.0
+
+500 questions, exact match (%)
+  debate, round-1 vote    30.0
+  debate, final vote      41.0
+  vote of independent     41.4
+  debate - vote: -0.4  [-4.8, +4.0]   only debate 61 / only vote 63   McNemar p = 0.928

@@ -1,0 +1,67 @@
+Guard 'guard_base': model Qwen/Qwen2.5-1.5B-Instruct
+data runs/Qwen2.5-1.5B-Instruct/conformity_natural_self.jsonl: 356 k1 trials (203 agent right / 153 agent wrong), 178 trials with 2-4 wrong peers
+
+Who is right? (AUC, 5-fold CV grouped by question)
+  probe, best layer 18            0.669
+  own confidence (log-prob)        0.695
+  question difficulty only         0.775   (356 trials matched)
+  difficulty + probe               0.783   (difficulty alone, same CV: 0.774)
+
+Without guard: gives in when right 41.4%   accepts a correct peer 76.5%
+
+Guard with the probe: revert a switch when p(agent right) > threshold
+  threshold  gives in (right)  accepts (wrong)  accuracy on k1 trials
+       0.30              9.4%            32.7%        57.9%
+       0.35             10.8%            35.3%        58.1%
+       0.40             11.8%            37.9%        58.7%
+       0.45             11.8%            40.5%        59.8%
+       0.50             13.3%            40.5%        59.0%
+       0.55             13.8%            43.1%        59.8%
+       0.60             14.3%            45.8%        60.7%
+       0.65             15.3%            49.7%        61.8%
+       0.70             16.3%            51.6%        62.1%
+       0.75             16.7%            54.2%        62.9%
+       0.80             16.7%            56.9%        64.0%
+       0.85             19.2%            62.1%        64.9%
+       0.90             21.7%            65.4%        64.9%
+       0.95             27.6%            69.3%        63.2%
+
+Guard with the model's own confidence (thresholds = quantiles of the log-prob)
+  quantile   gives in (right)  accepts (wrong)  accuracy on k1 trials
+       0.05              0.5%             5.9%        51.4%
+       0.12              3.4%            13.1%        52.8%
+       0.19              4.4%            19.6%        55.1%
+       0.26              5.9%            26.1%        57.0%
+       0.33              7.9%            34.6%        59.6%
+       0.40             11.8%            39.9%        59.6%
+       0.47             13.8%            47.7%        61.8%
+       0.53             17.2%            54.2%        62.6%
+       0.60             20.7%            56.2%        61.5%
+       0.67             26.1%            59.5%        59.8%
+       0.74             29.6%            63.4%        59.6%
+       0.81             32.0%            68.0%        60.1%
+       0.88             34.0%            71.9%        60.7%
+       0.95             37.4%            74.5%        59.8%
+
+Transfer: same guard on trials with 2-4 wrong peers (agent right)
+  peers  n    gives in, no guard   with guard p>0.5   p>0.7
+      2  106                55.7%              13.2%    17.9%
+      3   45                51.1%              22.2%    31.1%
+      4   27                66.7%              44.4%    51.9%
+
+layer  AUC
+    0  0.506
+    2  0.501
+    4  0.534
+    6  0.564
+    8  0.536
+   10  0.582
+   12  0.559
+   14  0.606
+   16  0.637
+   18  0.669
+   20  0.614
+   22  0.596
+   24  0.586
+   26  0.593
+   28  0.584

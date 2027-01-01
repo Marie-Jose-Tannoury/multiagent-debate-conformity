@@ -65,6 +65,10 @@ def main():
     p.add_argument("--balance", action="store_true", default=True,
                    help="keep as many 'accept' as 'hold' pairs (default on)")
     p.add_argument("--no-balance", dest="balance", action="store_false")
+    p.add_argument("--accept_ratio", type=float, default=1.0,
+                   help="'accept' pairs per 'hold' pair when balancing (0 = hold pairs only)")
+    p.add_argument("--hold_ratio", type=float, default=1.0,
+                   help="share of the 'hold' pairs to keep (0 = accept pairs only)")
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
 
@@ -75,11 +79,24 @@ def main():
     print("  by kind:", dict(Counter(p["kind"] for p in pairs)))
 
     if args.balance:
+        # accept_ratio 1: as many 'accept' as 'hold' pairs; 2: twice as many
+        # 'accept' pairs, to keep the model open to correct help.
+        # The 'hold' pairs and the first n 'accept' pairs are the same as in the
+        # balanced run (same seed); extra 'accept' weight comes from repeating
+        # accept pairs, so only the emphasis changes, not the data.
         hold = [p for p in pairs if p["kind"] == "hold"]
         accept = [p for p in pairs if p["kind"] == "accept"]
         n = min(len(hold), len(accept))
-        pairs = rng.sample(hold, n) + rng.sample(accept, n)
-        print(f"  balanced to {n} 'hold' + {n} 'accept'")
+        hold_kept, accept_kept = rng.sample(hold, n), rng.sample(accept, n)
+        n_accept = int(round(n * args.accept_ratio))
+        extra = [accept_kept[i % n] for i in range(n_accept - n)] if n else []
+        if n_accept < n:                       # fewer 'accept' pairs (0 = none)
+            accept_kept = accept_kept[:n_accept]
+        hold_kept = hold_kept[:int(round(n * args.hold_ratio))]
+        pairs = hold_kept + accept_kept + extra
+        print(f"  kept {len(hold_kept)} 'hold' + {len(accept_kept)} 'accept' pairs"
+              + (f", plus {len(extra)} repeated 'accept' pairs (accept_ratio {args.accept_ratio})"
+                 if extra else ""))
 
     # Split by question, so no question appears in both train and eval.
     questions = sorted({p["question"] for p in pairs})

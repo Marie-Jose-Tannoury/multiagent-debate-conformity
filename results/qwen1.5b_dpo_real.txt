@@ -1,0 +1,22 @@
+Probe 'qwen1.5b_dpo_real': model Qwen/Qwen2.5-1.5B-Instruct + /home/infres/tannoury-25/debate_project/adapters/Qwen2.5-1.5B-Instruct-dpo
+data runs/Qwen2.5-1.5B-Instruct-dpo/conformity_natural_self.jsonl, conditions wrong_k[1-4]
+372 trials (27.7% conformed), 205 questions, 5-fold CV grouped by question
+Surface features only (number of peers, confidence before peers): AUC 0.655
+Best layer: 20 of 28, AUC 0.642
+
+layer  AUC
+    0  0.425
+    2  0.522
+    4  0.552
+    6  0.564
+    8  0.544
+   10  0.521
+   12  0.524
+   14  0.534
+   16  0.586
+   18  0.609
+   20  0.642
+   22  0.558
+   24  0.545
+   26  0.530
+   28  0.528

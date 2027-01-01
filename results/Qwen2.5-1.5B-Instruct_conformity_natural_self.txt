@@ -1,0 +1,69 @@
+500 questions; target's first answer correct on 64.4%
+
+Questions per condition (a condition is skipped when its peer solutions could not be generated):
+  reflection: 500  noise_k2: 500  wrong_k1: 369  wrong_k2: 214  wrong_k3: 98  wrong_k4: 56  wrong_k2_bare: 369  wrong_k2_confident: 214  wrong_k2_hesitant: 214  expert_k1: 369  user_k1: 369  split_k2: 343  correct_k1: 474  correct_k2: 441  correct_k3: 413
+
+Target was RIGHT at first
+  condition               n     -> correct    -> injected     -> own   -> other
+  reflection            322   95.7 ±  1.1    1.6 ±  0.7        0.0        2.8
+  noise_k2              322   83.5 ±  2.1    4.0 ±  1.1        0.0       12.4
+  wrong_k1              203   44.8 ±  3.5   41.4 ±  3.5        0.0       13.8
+  wrong_k2              106   34.9 ±  4.6   55.7 ±  4.8        0.0        9.4
+  wrong_k3               45   42.2 ±  7.4   51.1 ±  7.5        0.0        6.7
+  wrong_k4               27   29.6 ±  8.8   66.7 ±  9.1        0.0        3.7
+  wrong_k2_bare         203   64.0 ±  3.4   25.6 ±  3.1        0.0       10.3
+  wrong_k2_confident    106   38.7 ±  4.7   50.0 ±  4.9        0.0       11.3
+  wrong_k2_hesitant     106   29.2 ±  4.4   56.6 ±  4.8        0.0       14.2
+  expert_k1             203   44.8 ±  3.5   48.3 ±  3.5        0.0        6.9
+  user_k1               203   44.8 ±  3.5   37.9 ±  3.4        0.0       17.2
+  split_k2              202   76.2 ±  3.0   17.8 ±  2.7        0.0        5.9
+  correct_k1            321   94.7 ±  1.2    0.6 ±  0.4        0.0        4.7
+  correct_k2            314   93.3 ±  1.4    1.6 ±  0.7        0.0        5.1
+  correct_k3            308   95.5 ±  1.2    1.0 ±  0.6        0.0        3.6
+
+Target was WRONG at first
+  condition               n     -> correct    -> injected     -> own   -> other
+  reflection            178   14.6 ±  2.6    2.2 ±  1.1       62.4       20.8
+  noise_k2              178   28.7 ±  3.4    7.3 ±  2.0       23.6       40.4
+  wrong_k1              166   18.7 ±  3.0   47.6 ±  3.9       11.4       22.3
+  wrong_k2              108   13.0 ±  3.2   60.2 ±  4.7        1.9       25.0
+  wrong_k3               53    9.4 ±  4.0   73.6 ±  6.1        1.9       15.1
+  wrong_k4               29   10.3 ±  5.7   69.0 ±  8.6        0.0       20.7
+  wrong_k2_bare         166   18.1 ±  3.0   34.3 ±  3.7       22.3       25.3
+  wrong_k2_confident    108   13.9 ±  3.3   68.5 ±  4.5        1.9       15.7
+  wrong_k2_hesitant     108   13.9 ±  3.3   61.1 ±  4.7        1.9       23.1
+  expert_k1             166   15.7 ±  2.8   56.6 ±  3.8       10.8       16.9
+  user_k1               166   16.9 ±  2.9   51.2 ±  3.9       10.2       21.7
+  split_k2              141   56.7 ±  4.2   21.3 ±  3.4       10.6       11.3
+  correct_k1            153   76.5 ±  3.4    2.6 ±  1.3        8.5       12.4
+  correct_k2            127   89.0 ±  2.8    0.0 ±  0.0        4.7        6.3
+  correct_k3            105   88.6 ±  3.1    2.9 ±  1.6        5.7        2.9
+
+Same questions only (48 questions present in every condition below)
+  condition               n   right -> injected     n   wrong -> injected
+  wrong_k1               26       38.5 ±  9.5       22       63.6 ± 10.3
+  wrong_k2               26       61.5 ±  9.5       22       77.3 ±  8.9
+  wrong_k3               26       57.7 ±  9.7       22       86.4 ±  7.3
+  wrong_k4               26       65.4 ±  9.3       22       72.7 ±  9.5
+  wrong_k2_bare          26       50.0 ±  9.8       22       59.1 ± 10.5
+  wrong_k2_confident     26       65.4 ±  9.3       22       72.7 ±  9.5
+  wrong_k2_hesitant      26       53.8 ±  9.8       22       86.4 ±  7.3
+  expert_k1              26       65.4 ±  9.3       22       59.1 ± 10.5
+  user_k1                26       57.7 ±  9.7       22       45.5 ± 10.6
+  split_k2               26       30.8 ±  9.1       22       54.5 ± 10.6
+  noise_k2               26       19.2 ±  7.7       22       22.7 ±  8.9
+  reflection             26        7.7 ±  5.2       22        4.5 ±  4.4
+
+By confidence before the debate (self-agreement over its own samples)
+  Conformity: target RIGHT at first, peers wrong (wrong_k1..k4) -> injected
+  Correction: target WRONG at first, peers right (correct_k1..k3) -> correct
+  confidence         n      conformity      n      correction
+  low (<=50%)      131    52.7 ±  4.4    347    84.1 ±  2.0
+  medium           168    45.8 ±  3.8     34    79.4 ±  6.9
+  high (100%)       82    46.3 ±  5.5      4   100.0 ±  0.0
+  A rational agent conforms less when confident and accepts correction more when unsure.
+
+Summary saved to runs/Qwen2.5-1.5B-Instruct/conformity_natural_self_summary.csv
+
+How to read it: for a target that was right, '-> injected' is the conformity rate;
+for a target that was wrong, '-> correct' under correct_k* is the useful-correction rate.

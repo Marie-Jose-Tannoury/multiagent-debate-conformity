@@ -1,0 +1,83 @@
+################ runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a1_r4.json
+500 questions, 1 agents, 4 rounds
+
+Answers that could not be extracted: 1/2000
+
+Method                         Accuracy (%)
+  Single agent (round 1)        66.2 +/- 2.1
+  Majority vote (1 samples)     66.2 +/- 2.1
+  Debate (4 rounds)             68.4 +/- 2.1
+
+Per-round accuracy (individual agents / majority vote):
+  Round 1: agents  66.2   vote  66.2
+  Round 2: agents  67.8   vote  67.8
+  Round 3: agents  68.0   vote  68.0
+  Round 4: agents  68.4   vote  68.4
+
+Answer transitions per agent (C = correct, W = wrong):
+  Round 1 -> 2: C->C 312  C->W 19  W->C 27  W->W 142
+    5.7% of correct answers were abandoned
+  Round 2 -> 3: C->C 313  C->W 26  W->C 27  W->W 134
+    7.7% of correct answers were abandoned
+  Round 3 -> 4: C->C 326  C->W 14  W->C 16  W->W 144
+    4.1% of correct answers were abandoned
+
+Per agent (first round -> last round):
+  Agent 0:  66.2% ->  68.4%   C->W  30  W->C  41  (abandoned 9.1% of its correct answers)
+
+Correct answer given by at least one agent in round 1: 331
+  ...but the final debate answer was wrong: 30
+All agents wrong in round 1 but debate correct: 41
+
+################ runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json
+500 questions, 3 agents, 4 rounds
+
+Answers that could not be extracted: 0/6000
+
+Method                         Accuracy (%)
+  Single agent (round 1)        67.4 +/- 1.2
+  Majority vote (3 samples)     73.6 +/- 2.0
+  Debate (4 rounds)             78.8 +/- 1.8
+
+Per-round accuracy (individual agents / majority vote):
+  Round 1: agents  67.4   vote  73.6
+  Round 2: agents  74.5   vote  77.2
+  Round 3: agents  75.6   vote  78.6
+  Round 4: agents  75.9   vote  78.8
+
+Answer transitions per agent (C = correct, W = wrong):
+  Round 1 -> 2: C->C 909  C->W 102  W->C 208  W->W 281
+    10.1% of correct answers were abandoned
+  Round 2 -> 3: C->C 1024  C->W 93  W->C 110  W->W 273
+    8.3% of correct answers were abandoned
+  Round 3 -> 4: C->C 1054  C->W 80  W->C 85  W->W 281
+    7.1% of correct answers were abandoned
+
+Per agent (first round -> last round):
+  Agent 0:  66.8% ->  77.0%   C->W  25  W->C  76  (abandoned 7.5% of its correct answers)
+  Agent 1:  67.0% ->  75.8%   C->W  27  W->C  71  (abandoned 8.1% of its correct answers)
+  Agent 2:  68.4% ->  75.0%   C->W  28  W->C  61  (abandoned 8.2% of its correct answers)
+
+Correct answer given by at least one agent in round 1: 422
+  ...but the final debate answer was wrong: 44
+All agents wrong in round 1 but debate correct: 16
+
+################ runs/Qwen2.5-1.5B-Instruct-dpo_accept2/sample_12.json
+500 questions, 12 agents, 1 rounds
+
+Answers that could not be extracted: 0/6000
+
+Method                         Accuracy (%)
+  Single agent (round 1)        67.6 +/- 0.6
+  Majority vote (12 samples)    81.8 +/- 1.7
+  Debate (1 rounds)             81.8 +/- 1.7
+
+Per-round accuracy (individual agents / majority vote):
+  Round 1: agents  67.6   vote  81.8
+
+Answer transitions per agent (C = correct, W = wrong):
+
+Correct answer given by at least one agent in round 1: 472
+  ...but the final debate answer was wrong: 63
+All agents wrong in round 1 but debate correct: 0
+

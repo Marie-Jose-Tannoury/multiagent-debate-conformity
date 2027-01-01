@@ -1,0 +1,15 @@
+train-dpo_1189872: 10 logged rows (1 eval)
+train-dpo_1190172: 49 logged rows (5 eval)
+train-dpo_1192630: 73 logged rows (7 eval)
+train-dpo_1197369: 25 logged rows (3 eval)
+train-dpo_1197371: 37 logged rows (4 eval)
+train-dpo_1197373: 25 logged rows (3 eval)
+train-dpo_1197375: 49 logged rows (5 eval)
+train-sft_1192628: 49 logged rows (5 eval)
+llm_multiagent_debate/gsm/runs/Qwen2.5-1.5B-Instruct/dpo/train.jsonl: 7186 pairs {'accept': 3621, 'hold': 3565}
+llm_multiagent_debate/gsm/runs/Qwen2.5-1.5B-Instruct/dpo_accept05/train.jsonl: 5422 pairs {'hold': 3604, 'accept': 1818}
+llm_multiagent_debate/gsm/runs/Qwen2.5-1.5B-Instruct/dpo_accept2/train.jsonl: 10807 pairs {'hold': 3565, 'accept': 7242}
+llm_multiagent_debate/gsm/runs/Qwen2.5-1.5B-Instruct/dpo_acceptonly/train.jsonl: 3598 pairs {'accept': 3598}
+llm_multiagent_debate/gsm/runs/Qwen2.5-1.5B-Instruct/dpo_hold/train.jsonl: 3613 pairs {'hold': 3613}
+llm_multiagent_debate/gsm/runs/Qwen2.5-1.5B-Instruct/dpo_lr5e5/train.jsonl: 7186 pairs {'accept': 3621, 'hold': 3565}
+llm_multiagent_debate/gsm/runs/Qwen2.5-3B-Instruct/dpo/train.jsonl: 1603 pairs {'accept': 783, 'hold': 820}

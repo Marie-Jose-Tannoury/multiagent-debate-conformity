@@ -21,6 +21,9 @@ TAG=$(basename "$MODEL")
 OUT="runs/$TAG"
 cd "$WORK"
 module load python/3.11.13
+# Some GPU nodes lack libbz2 (needed when vLLM / transformers start);
+# setup copies it into $WORK/lib.
+export LD_LIBRARY_PATH="${WORK:-$HOME/debate_project}/lib:$LD_LIBRARY_PATH"
 
 # 1. Model server. 16k context: with 5 agents and several rounds, the
 #    conversations get long because each agent reads everyone's answers.

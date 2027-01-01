@@ -1,0 +1,28 @@
+
+=== runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json  (500 questions, 12 candidates each)
+  majority of the candidates    75.0
+  learned judge                 76.2   (judge - majority +1.2, only judge 17 / only majority 11, McNemar p = 0.345)
+  oracle (one candidate right)  88.0
+  majority wrong but a candidate right: 65 questions, judge fixes 17
+  judge answers it could not read: 0
+
+=== runs/Qwen2.5-1.5B-Instruct/sample_12.json  (500 questions, 12 candidates each)
+  majority of the candidates    78.4
+  learned judge                 79.0   (judge - majority +0.6, only judge 23 / only majority 20, McNemar p = 0.761)
+  oracle (one candidate right)  94.8
+  majority wrong but a candidate right: 82 questions, judge fixes 23
+  judge answers it could not read: 0
+
+=== runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json  (500 questions, 12 candidates each)
+  majority of the candidates    73.8
+  learned judge                 74.0   (judge - majority +0.2, only judge 10 / only majority 9, McNemar p = 1)
+  oracle (one candidate right)  86.2
+  majority wrong but a candidate right: 62 questions, judge fixes 10
+  judge answers it could not read: 0
+
+=== runs/Qwen2.5-1.5B-Instruct-maft/sample_12.json  (500 questions, 12 candidates each)
+  majority of the candidates    72.8
+  learned judge                 74.0   (judge - majority +1.2, only judge 27 / only majority 21, McNemar p = 0.471)
+  oracle (one candidate right)  92.8
+  majority wrong but a candidate right: 100 questions, judge fixes 27
+  judge answers it could not read: 0

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Runs a batch of debate experiments with one model, loading it only once.
 # Submit with:   sbatch run_experiments.slurm
-# Other model:   sbatch --export=ALL,MODEL=meta-llama/Llama-3.1-8B-Instruct run_experiments.slurm
+# Other model:   sbatch --export=ALL,MODEL=Qwen/Qwen2.5-3B-Instruct run_experiments.slurm
+# GSM-Hard:      sbatch --export=ALL,DATASET=gsm_hard run_experiments.slurm
 #SBATCH --job-name=debate-exp
 #SBATCH --partition=3090
 #SBATCH --gres=gpu:1
@@ -16,9 +17,17 @@ PORT=${PORT:-$((20000 + SLURM_JOB_ID % 20000))}   # unique per job: jobs can sha
 export OPENAI_API_BASE="http://localhost:$PORT/v1"
 WORK=${WORK:-$HOME/debate_project}
 TAG=$(basename "$MODEL")
-OUT="runs/$TAG"
+DATASET=${DATASET:-gsm8k}          # gsm8k, or gsm_hard (run prepare_gsm_hard.py first)
+if [ "$DATASET" = gsm_hard ]; then
+    DATA_ARG="--data ../../gsm_hard/test.jsonl"; OUT="runs/$TAG-gsmhard"
+else
+    DATA_ARG=""; OUT="runs/$TAG"
+fi
 cd "$WORK"
 module load python/3.11.13
+# Some GPU nodes lack libbz2 (needed when vLLM / transformers start);
+# setup copies it into $WORK/lib.
+export LD_LIBRARY_PATH="${WORK:-$HOME/debate_project}/lib:$LD_LIBRARY_PATH"
 
 # 1. Model server. 16k context: with 5 agents and several rounds, the
 #    conversations get long because each agent reads everyone's answers.
@@ -53,7 +62,7 @@ echo "Server ready with $MODEL"
 #    keeps everything finished before it.
 source venv_debate/bin/activate
 cd llm_multiagent_debate/gsm
-run() { python experiments.py --n_questions "$N" "$@"; }
+run() { python experiments.py --n_questions "$N" $DATA_ARG "$@"; }
 
 # Main setting, extended to 4 rounds (rounds 1-2 reproduce the paper;
 # rounds 3-4 test "more rounds help")

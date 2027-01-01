@@ -19,6 +19,9 @@ export OPENAI_API_BASE="http://localhost:$PORT/v1"
 WORK=${WORK:-$HOME/debate_project}
 cd "$WORK"
 module load python/3.11.13
+# Some GPU nodes lack libbz2 (needed when vLLM / transformers start);
+# setup copies it into $WORK/lib.
+export LD_LIBRARY_PATH="${WORK:-$HOME/debate_project}/lib:$LD_LIBRARY_PATH"
 
 # 1. Start the vLLM server in the background.
 #    The name "debate-model" is what the edited gen_gsm.py asks for.

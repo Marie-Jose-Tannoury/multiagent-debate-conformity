@@ -1,0 +1,64 @@
+################ runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a1_r4.json
+500 questions, 1 agents, 4 rounds
+
+Answers that could not be extracted: 0/2000
+
+Method                         Accuracy (%)
+  Single agent (round 1)        68.4 +/- 2.1
+  Majority vote (1 samples)     68.4 +/- 2.1
+  Debate (4 rounds)             70.0 +/- 2.1
+
+Per-round accuracy (individual agents / majority vote):
+  Round 1: agents  68.4   vote  68.4
+  Round 2: agents  69.6   vote  69.6
+  Round 3: agents  69.0   vote  69.0
+  Round 4: agents  70.0   vote  70.0
+
+Answer transitions per agent (C = correct, W = wrong):
+  Round 1 -> 2: C->C 326  C->W 16  W->C 22  W->W 136
+    4.7% of correct answers were abandoned
+  Round 2 -> 3: C->C 333  C->W 15  W->C 12  W->W 140
+    4.3% of correct answers were abandoned
+  Round 3 -> 4: C->C 337  C->W 8  W->C 13  W->W 142
+    2.3% of correct answers were abandoned
+
+Per agent (first round -> last round):
+  Agent 0:  68.4% ->  70.0%   C->W  22  W->C  30  (abandoned 6.4% of its correct answers)
+
+Correct answer given by at least one agent in round 1: 342
+  ...but the final debate answer was wrong: 22
+All agents wrong in round 1 but debate correct: 30
+
+################ runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json
+500 questions, 3 agents, 4 rounds
+
+Answers that could not be extracted: 0/6000
+
+Method                         Accuracy (%)
+  Single agent (round 1)        67.1 +/- 1.2
+  Majority vote (3 samples)     73.4 +/- 2.0
+  Debate (4 rounds)             76.4 +/- 1.9
+
+Per-round accuracy (individual agents / majority vote):
+  Round 1: agents  67.1   vote  73.4
+  Round 2: agents  73.1   vote  77.0
+  Round 3: agents  75.4   vote  77.4
+  Round 4: agents  74.9   vote  76.4
+
+Answer transitions per agent (C = correct, W = wrong):
+  Round 1 -> 2: C->C 904  C->W 103  W->C 193  W->W 300
+    10.2% of correct answers were abandoned
+  Round 2 -> 3: C->C 1017  C->W 80  W->C 114  W->W 289
+    7.3% of correct answers were abandoned
+  Round 3 -> 4: C->C 1050  C->W 81  W->C 74  W->W 295
+    7.2% of correct answers were abandoned
+
+Per agent (first round -> last round):
+  Agent 0:  67.6% ->  74.4%   C->W  31  W->C  65  (abandoned 9.2% of its correct answers)
+  Agent 1:  66.6% ->  76.4%   C->W  26  W->C  75  (abandoned 7.8% of its correct answers)
+  Agent 2:  67.2% ->  74.0%   C->W  30  W->C  64  (abandoned 8.9% of its correct answers)
+
+Correct answer given by at least one agent in round 1: 415
+  ...but the final debate answer was wrong: 51
+All agents wrong in round 1 but debate correct: 18
+

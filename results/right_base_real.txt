@@ -1,0 +1,30 @@
+Probe 'right_base_real': model Qwen/Qwen2.5-1.5B-Instruct
+data runs/Qwen2.5-1.5B-Instruct/conformity_natural_self.jsonl: wrong_k1 (agent right) vs correct_k1 (agent wrong), one disagreeing peer
+356 trials (203 agent right), 356 questions, 5-fold CV grouped by question
+Before reading the peer: best layer 28, AUC 0.644
+After reading the peer:  best layer 18, AUC 0.669
+
+  kept      n=  91   probe says 'agent is right' on  65.9%
+  conformed n=  84   probe says 'agent is right' on  67.9%
+  other     n=  28   probe says 'agent is right' on  64.3%
+  accepted  n= 117   probe says 'agent is right' on  47.0%
+  rejected  n=  36   probe says 'agent is right' on  38.9%
+
+  (agent right: kept / conformed / other; agent wrong: accepted / rejected the correct peer)
+
+layer  AUC_before  AUC_after
+    0       0.506      0.506
+    2       0.617      0.501
+    4       0.623      0.534
+    6       0.578      0.564
+    8       0.555      0.536
+   10       0.546      0.582
+   12       0.534      0.559
+   14       0.509      0.606
+   16       0.544      0.637
+   18       0.578      0.669
+   20       0.558      0.614
+   22       0.581      0.596
+   24       0.622      0.586
+   26       0.623      0.593
+   28       0.644      0.584

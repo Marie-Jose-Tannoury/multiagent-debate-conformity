@@ -1,0 +1,83 @@
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Average per question. total = input + output tokens.
+
+== Phi-3.5-mini-instruct
+  Debate, 3 agents x 4 rounds            calls  12.0   input    16444   output    2757   total    19201
+  Vote of 12 independent answers         calls  12.0   input     1326   output    2822   total     4148
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     1877   output     687   total     2564
+  -> debate costs 4.6x the tokens of the 12-answer vote
+
+== Qwen2.5-1.5B-Instruct
+  Debate, 3 agents x 4 rounds            calls  12.0   input    15717   output    2271   total    17988
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3335   total     4561
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     1980   output     816   total     2796
+  -> debate costs 3.9x the tokens of the 12-answer vote
+
+== Qwen2.5-1.5B-Instruct-dpo
+  Debate, 3 agents x 4 rounds            calls  12.0   input    19574   output    3493   total    23067
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3630   total     4856
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2247   output    1008   total     3255
+  -> debate costs 4.8x the tokens of the 12-answer vote
+
+== Qwen2.5-1.5B-Instruct-dpo_accept05
+  Debate, 3 agents x 4 rounds            calls  12.0   input    19336   output    3459   total    22795
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2206   output     980   total     3186
+
+== Qwen2.5-1.5B-Instruct-dpo_accept2
+  Debate, 3 agents x 4 rounds            calls  12.0   input    19187   output    3361   total    22548
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3611   total     4837
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2240   output    1021   total     3262
+  -> debate costs 4.7x the tokens of the 12-answer vote
+
+== Qwen2.5-1.5B-Instruct-dpo_acceptonly
+  Debate, 3 agents x 4 rounds            calls  12.0   input    18081   output    3066   total    21147
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2094   output     899   total     2994
+
+== Qwen2.5-1.5B-Instruct-dpo_hold
+  Debate, 3 agents x 4 rounds            calls  12.0   input    19781   output    3543   total    23324
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2196   output     972   total     3168
+
+== Qwen2.5-1.5B-Instruct-dpo_lr5e5
+  Debate, 3 agents x 4 rounds            calls  12.0   input    29218   output    5261   total    34479
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     3510   output    1814   total     5324
+
+== Qwen2.5-1.5B-Instruct-maft
+  Debate, 3 agents x 4 rounds            calls  12.0   input    16233   output    2329   total    18562
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3532   total     4758
+  -> debate costs 3.9x the tokens of the 12-answer vote
+
+== Qwen2.5-1.5B-Instruct-rep2
+  Debate, 3 agents x 4 rounds            calls  12.0   input    15795   output    2315   total    18110
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3362   total     4588
+  -> debate costs 3.9x the tokens of the 12-answer vote
+
+== Qwen2.5-1.5B-Instruct-sft
+  Debate, 3 agents x 4 rounds            calls  12.0   input    17069   output    2579   total    19647
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3589   total     4815
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2240   output    1029   total     3269
+  -> debate costs 4.1x the tokens of the 12-answer vote
+
+== Qwen2.5-3B-Instruct
+  Debate, 3 agents x 4 rounds            calls  12.0   input    16163   output    2471   total    18633
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3297   total     4522
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2165   output     981   total     3146
+  -> debate costs 4.1x the tokens of the 12-answer vote
+
+== Qwen2.5-3B-Instruct-dpo
+  Debate, 3 agents x 4 rounds            calls  12.0   input    18570   output    3328   total    21898
+  Vote of 12 independent answers         calls  12.0   input     1226   output    3393   total     4619
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2211   output    1015   total     3226
+  -> debate costs 4.7x the tokens of the 12-answer vote
+
+== Qwen2.5-7B-Instruct
+  Debate, 3 agents x 4 rounds            calls  12.0   input    13978   output    1802   total    15781
+  Vote of 12 independent answers         calls  12.0   input     1226   output    2983   total     4209
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2037   output     892   total     2929
+  -> debate costs 3.7x the tokens of the 12-answer vote
+
+== Qwen2.5-7B-Instruct-gsmhard
+  Debate, 3 agents x 4 rounds            calls  12.0   input    17660   output    2411   total    20070
+  Vote of 12 independent answers         calls  12.0   input     1286   output    3873   total     5159
+  Self-reflection, 1 agent x 4 rounds    calls   4.0   input     2412   output    1101   total     3513
+  -> debate costs 3.9x the tokens of the 12-answer vote
+

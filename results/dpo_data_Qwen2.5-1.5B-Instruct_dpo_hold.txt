@@ -1,0 +1,3 @@
+total 6967
+-rw-r--r-- 1 tannoury-25 eleves  1109682 déc.  29 03:51 eval.jsonl
+-rw-r--r-- 1 tannoury-25 eleves 22397489 déc.  29 03:51 train.jsonl

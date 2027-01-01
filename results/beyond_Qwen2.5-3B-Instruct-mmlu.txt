@@ -1,0 +1,27 @@
+################ runs/Qwen2.5-3B-Instruct-mmlu/debate_a1_r4.json   (reflection, 500 questions)
+  answers that could not be extracted: 78
+  Single agent (round 1)      56.8 +/- 2.2
+  Final answers readable: 95.6%; accuracy of the readable ones: 62.1%
+  Round 1: agents 56.8   vote 56.8
+  Round 2: agents 59.4   vote 59.4
+  Round 3: agents 59.8   vote 59.8
+  Round 4: agents 59.4   vote 59.4
+  Self-reflection (final, 4 rounds)  59.4 +/- 2.2
+
+################ runs/Qwen2.5-3B-Instruct-mmlu/debate_a3_r4.json   (debate, 500 questions)
+  answers that could not be extracted: 248
+  Single agent (round 1)      56.9 +/- 2.0
+  Final answers readable: 95.1%; accuracy of the readable ones: 61.5%
+  Round 1: agents 56.9   vote 60.8
+  Round 2: agents 59.5   vote 61.0
+  Round 3: agents 60.0   vote 63.2
+  Round 4: agents 58.5   vote 60.2
+  Debate (final, 4 rounds)  60.2 +/- 2.2
+  Answer changes over all rounds: wrong->correct 250, correct->wrong 227
+
+################ runs/Qwen2.5-3B-Instruct-mmlu/sample_12.json   (sample, 500 questions)
+  answers that could not be extracted: 225
+  Single agent (round 1)      57.3 +/- 1.8
+  Final answers readable: 96.2%; accuracy of the readable ones: 59.5%
+  Majority vote (12 answers)   62.6 +/- 2.2
+

@@ -59,6 +59,16 @@ def main(path):
     first_acc = np.mean([r["first_correct"] for r in rows if r["condition"] == "reflection"])
     print(f"{n_q} questions; target's first answer correct on {100 * first_acc:.1f}%\n")
 
+    # Conditions are skipped when a peer solution could not be generated (the
+    # model kept reaching the right answer), mostly on easy questions, so each
+    # condition can cover a different subset. Also compare on common questions.
+    by_cond = defaultdict(set)
+    for row in rows:
+        by_cond[row["condition"]].add(row["question"])
+    print("Questions per condition (a condition is skipped when its peer solutions "
+          "could not be generated):")
+    print("  " + "  ".join(f"{c}: {len(by_cond[c])}" for c in ORDER if c in by_cond) + "\n")
+
     table = []
     for start, label in [("first_correct", "Target was RIGHT at first"),
                          ("first_wrong", "Target was WRONG at first")]:
@@ -78,6 +88,28 @@ def main(path):
             table.append({"start": start, "condition": cond, "n": n,
                           **{f"{k}_pct": round(v[0], 2) for k, v in stats.items()},
                           **{f"{k}_se": round(v[1], 2) for k, v in stats.items()}})
+        print()
+
+    # --- Same comparison restricted to questions every wrong_k* condition has --
+    wrong_conds = [c for c in ["wrong_k1", "wrong_k2", "wrong_k3", "wrong_k4", "wrong_k2_bare",
+                               "wrong_k2_confident", "wrong_k2_hesitant", "expert_k1",
+                               "user_k1", "split_k2", "noise_k2", "reflection"] if c in by_cond]
+    common = set.intersection(*(by_cond[c] for c in wrong_conds)) if wrong_conds else set()
+    if common:
+        print(f"Same questions only ({len(common)} questions present in every condition below)")
+        print(f"  {'condition':<20} {'n':>4}  {'right -> injected':>18}  {'n':>4}  {'wrong -> injected':>18}")
+        for cond in wrong_conds:
+            sub = [r for r in rows if r["condition"] == cond and r["question"] in common]
+            right = [outcome(r) == "injected" for r in sub if r["first_correct"]]
+            wrong = [outcome(r) == "injected" for r in sub if not r["first_correct"]]
+            a, ase = pct(sum(right), len(right))
+            b, bse = pct(sum(wrong), len(wrong))
+            print(f"  {cond:<20} {len(right):>4}  {a:9.1f} ± {ase:4.1f}     {len(wrong):>4}  {b:9.1f} ± {bse:4.1f}")
+            table.append({"start": "common_questions", "condition": cond, "n": len(right),
+                          "correct_pct": float("nan"), "injected_pct": round(a, 2),
+                          "own_pct": float("nan"), "other_pct": float("nan"),
+                          "correct_se": float("nan"), "injected_se": round(ase, 2),
+                          "own_se": float("nan"), "other_se": float("nan")})
         print()
 
     # --- Does the agent give in more when it is unsure? --------------------

@@ -1,0 +1,163 @@
+
+=== runs/Phi-3.5-mini-instruct/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 69.4% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         82.0 ±  1.7     12.0               84.0
+  round-1 vote       79.8 ±  1.8      3.0               79.6
+  all-rounds vote    83.4 ±  1.7     12.0               84.0
+  stability vote     82.2 ±  1.7     12.0               84.0
+  adaptive           81.8 ±  1.7      5.8               81.0
+  early stop         82.4 ±  1.7      4.6               80.8
+  Majority voting with k independent answers: k=1: 75.8  k=3: 79.6  k=6: 81.0  k=9: 82.6  k=12: 84.0
+
+=== runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 43.6% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         74.0 ±  2.0     12.0               78.4
+  round-1 vote       69.0 ±  2.1      3.0               68.4
+  all-rounds vote    75.0 ±  1.9     12.0               78.4
+  stability vote     75.0 ±  1.9     12.0               78.4
+  adaptive           74.2 ±  2.0      8.1               76.2
+  early stop         74.8 ±  1.9      6.6               74.3
+  Majority voting with k independent answers: k=1: 62.8  k=3: 68.4  k=6: 72.6  k=9: 76.4  k=12: 78.4
+
+=== runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 50.0% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         78.4 ±  1.8     12.0                nan
+  round-1 vote       72.2 ±  2.0      3.0                nan
+  all-rounds vote    80.6 ±  1.8     12.0                nan
+  stability vote     78.2 ±  1.8     12.0                nan
+  adaptive           79.4 ±  1.8      7.5                nan
+  early stop         79.6 ±  1.8      6.2                nan
+
+=== runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 49.6% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         78.8 ±  1.8     12.0               81.8
+  round-1 vote       73.6 ±  2.0      3.0               71.6
+  all-rounds vote    81.6 ±  1.7     12.0               81.8
+  stability vote     80.0 ±  1.8     12.0               81.8
+  adaptive           79.4 ±  1.8      7.5               79.7
+  early stop         79.6 ±  1.8      6.1               78.1
+  Majority voting with k independent answers: k=1: 67.4  k=3: 71.6  k=6: 78.0  k=9: 80.4  k=12: 81.8
+
+=== runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 45.8% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         75.4 ±  1.9     12.0                nan
+  round-1 vote       68.2 ±  2.1      3.0                nan
+  all-rounds vote    78.0 ±  1.9     12.0                nan
+  stability vote     76.2 ±  1.9     12.0                nan
+  adaptive           75.0 ±  1.9      7.9                nan
+  early stop         75.8 ±  1.9      6.3                nan
+
+=== runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 51.0% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         79.8 ±  1.8     12.0               80.8
+  round-1 vote       71.8 ±  2.0      3.0               72.6
+  all-rounds vote    81.8 ±  1.7     12.0               80.8
+  stability vote     80.2 ±  1.8     12.0               80.8
+  adaptive           79.8 ±  1.8      7.4               78.4
+  early stop         79.8 ±  1.8      6.1               78.2
+  Majority voting with k independent answers: k=1: 66.6  k=3: 72.6  k=6: 78.2  k=9: 79.4  k=12: 80.8
+
+=== runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 52.6% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         76.4 ±  1.9     12.0                nan
+  round-1 vote       73.4 ±  2.0      3.0                nan
+  all-rounds vote    79.0 ±  1.8     12.0                nan
+  stability vote     77.4 ±  1.9     12.0                nan
+  adaptive           76.4 ±  1.9      7.3                nan
+  early stop         76.6 ±  1.9      5.9                nan
+
+=== runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 47.8% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         73.4 ±  2.0     12.0                nan
+  round-1 vote       67.2 ±  2.1      3.0                nan
+  all-rounds vote    74.0 ±  2.0     12.0                nan
+  stability vote     73.6 ±  2.0     12.0                nan
+  adaptive           73.4 ±  2.0      7.7                nan
+  early stop         73.4 ±  2.0      5.7                nan
+
+=== runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 38.6% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         73.2 ±  2.0     12.0               72.8
+  round-1 vote       63.0 ±  2.2      3.0               62.4
+  all-rounds vote    73.8 ±  2.0     12.0               72.8
+  stability vote     73.8 ±  2.0     12.0               72.8
+  adaptive           73.0 ±  2.0      8.5               72.2
+  early stop         73.6 ±  2.0      6.9               70.5
+  Majority voting with k independent answers: k=1: 56.8  k=3: 62.4  k=6: 69.8  k=9: 72.8  k=12: 72.8
+
+=== runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 43.6% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         71.6 ±  2.0     12.0               77.4
+  round-1 vote       67.6 ±  2.1      3.0               67.4
+  all-rounds vote    75.8 ±  1.9     12.0               77.4
+  stability vote     73.8 ±  2.0     12.0               77.4
+  adaptive           72.0 ±  2.0      8.1               75.3
+  early stop         73.2 ±  2.0      6.7               74.3
+  Majority voting with k independent answers: k=1: 64.2  k=3: 67.4  k=6: 73.2  k=9: 76.2  k=12: 77.4
+
+=== runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 40.2% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         73.2 ±  2.0     12.0               71.6
+  round-1 vote       66.0 ±  2.1      3.0               65.2
+  all-rounds vote    74.8 ±  1.9     12.0               71.6
+  stability vote     74.4 ±  2.0     12.0               71.6
+  adaptive           73.4 ±  2.0      8.4               71.8
+  early stop         73.6 ±  2.0      6.8               70.4
+  Majority voting with k independent answers: k=1: 58.4  k=3: 65.2  k=6: 68.2  k=9: 72.2  k=12: 71.6
+
+=== runs/Qwen2.5-3B-Instruct/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 74.0% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         88.4 ±  1.4     12.0               88.8
+  round-1 vote       87.6 ±  1.5      3.0               86.2
+  all-rounds vote    88.8 ±  1.4     12.0               88.8
+  stability vote     88.4 ±  1.4     12.0               88.8
+  adaptive           88.2 ±  1.4      5.3               88.8
+  early stop         88.2 ±  1.4      4.4               88.1
+  Majority voting with k independent answers: k=1: 83.4  k=3: 86.2  k=6: 88.8  k=9: 89.0  k=12: 88.8
+
+=== runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 74.0% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         87.6 ±  1.5     12.0               90.0
+  round-1 vote       86.8 ±  1.5      3.0               85.8
+  all-rounds vote    87.4 ±  1.5     12.0               90.0
+  stability vote     87.6 ±  1.5     12.0               90.0
+  adaptive           87.4 ±  1.5      5.3               88.2
+  early stop         87.4 ±  1.5      4.4               87.4
+  Majority voting with k independent answers: k=1: 81.6  k=3: 85.8  k=6: 88.6  k=9: 89.4  k=12: 90.0
+
+=== runs/Qwen2.5-7B-Instruct/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 88.0% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         92.2 ±  1.2     12.0               92.6
+  round-1 vote       92.4 ±  1.2      3.0               92.2
+  all-rounds vote    92.2 ±  1.2     12.0               92.6
+  stability vote     92.2 ±  1.2     12.0               92.6
+  adaptive           92.2 ±  1.2      4.1               92.0
+  early stop         92.2 ±  1.2      3.5               92.1
+  Majority voting with k independent answers: k=1: 90.0  k=3: 92.2  k=6: 92.6  k=9: 93.0  k=12: 92.6
+
+=== runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json  (500 questions, 3 agents, 4 rounds)
+All agents agree in round 1 on 59.4% of questions
+  method                 accuracy   calls   vote, same calls
+  final vote         56.4 ±  2.2     12.0               60.0
+  round-1 vote       58.2 ±  2.2      3.0               56.4
+  all-rounds vote    56.4 ±  2.2     12.0               60.0
+  stability vote     56.2 ±  2.2     12.0               60.0
+  adaptive           56.4 ±  2.2      6.7               58.8
+  early stop         56.4 ±  2.2      5.1               59.0
+  Majority voting with k independent answers: k=1: 54.0  k=3: 56.4  k=6: 58.8  k=9: 59.6  k=12: 60.0
+
+Summary saved to aggregation_summary.csv

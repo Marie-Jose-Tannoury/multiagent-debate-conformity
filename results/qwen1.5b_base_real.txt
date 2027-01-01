@@ -1,0 +1,22 @@
+Probe 'qwen1.5b_base_real': model Qwen/Qwen2.5-1.5B-Instruct
+data runs/Qwen2.5-1.5B-Instruct/conformity_natural_self.jsonl, conditions wrong_k[1-4]
+339 trials (54.3% conformed), 188 questions, 5-fold CV grouped by question
+Surface features only (number of peers, confidence before peers): AUC 0.536
+Best layer: 18 of 28, AUC 0.569
+
+layer  AUC
+    0  0.521
+    2  0.516
+    4  0.535
+    6  0.559
+    8  0.558
+   10  0.515
+   12  0.563
+   14  0.549
+   16  0.542
+   18  0.569
+   20  0.523
+   22  0.553
+   24  0.563
+   26  0.558
+   28  0.534

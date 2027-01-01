@@ -1,0 +1,38 @@
+Exact match (EM) and F1 in %. Vote = most frequent normalised answer.
+
+################ runs/Qwen2.5-3B-Instruct-hotpot/debate_full_a3_r4.json   (debate, evidence full, 3 agents, 500 questions)
+  answers that could not be extracted: 57
+  Single agent (round 1)      EM 55.1 +/- 2.0
+  Round 1: agents EM 55.1   vote EM 59.4   vote F1 72.2   vote contains-gold 62.0
+  Round 2: agents EM 56.3   vote EM 58.2   vote F1 71.5   vote contains-gold 61.6
+  Round 3: agents EM 54.4   vote EM 56.2   vote F1 70.4   vote contains-gold 61.2
+  Round 4: agents EM 52.3   vote EM 54.0   vote F1 67.9   vote contains-gold 59.6
+    [comparison n=106] EM 62.3  F1 69.4  contains-gold 66.0   (round-1 vote EM 67.0)
+    [bridge     n=394] EM 51.8  F1 67.5  contains-gold 57.9   (round-1 vote EM 57.4)
+  Debate (final vote)         EM 54.0 +/- 2.2   F1 67.9   contains-gold 59.6
+
+################ runs/Qwen2.5-3B-Instruct-hotpot/debate_split_a3_r4.json   (debate, evidence split, 3 agents, 500 questions)
+  answers that could not be extracted: 114
+  Single agent (round 1)      EM 21.5 +/- 1.3
+  Round 1: agents EM 21.5   vote EM 21.8   vote F1 29.6   vote contains-gold 23.6
+  Round 2: agents EM 29.3   vote EM 30.0   vote F1 38.9   vote contains-gold 32.2
+  Round 3: agents EM 29.9   vote EM 30.4   vote F1 39.6   vote contains-gold 33.0
+  Round 4: agents EM 29.1   vote EM 30.6   vote F1 39.2   vote contains-gold 34.0
+    [comparison n=106] EM 36.8  F1 41.3  contains-gold 38.7   (round-1 vote EM 30.2)
+    [bridge     n=394] EM 28.9  F1 38.6  contains-gold 32.7   (round-1 vote EM 19.5)
+  Debate (final vote)         EM 30.6 +/- 2.1   F1 39.2   contains-gold 34.0
+
+################ runs/Qwen2.5-3B-Instruct-hotpot/sample_full_12.json   (sample, evidence full, 12 agents, 500 questions)
+  answers that could not be extracted: 0
+  Single agent (round 1)      EM 55.1 +/- 1.9
+    [comparison n=106] EM 67.9  F1 76.2  contains-gold 72.6
+    [bridge     n=394] EM 57.9  F1 73.5  contains-gold 60.7
+  Vote of 12 answers          EM 60.0 +/- 2.2   F1 74.1   contains-gold 63.2
+
+################ runs/Qwen2.5-3B-Instruct-hotpot/sample_split_12.json   (sample, evidence split, 12 agents, 500 questions)
+  answers that could not be extracted: 0
+  Single agent (round 1)      EM 22.2 +/- 1.2
+    [comparison n=106] EM 40.6  F1 45.0  contains-gold 42.5
+    [bridge     n=394] EM 29.4  F1 36.3  contains-gold 30.7
+  Vote of 12 answers          EM 31.8 +/- 2.1   F1 38.2   contains-gold 33.2
+

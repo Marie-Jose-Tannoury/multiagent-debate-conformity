@@ -115,6 +115,8 @@ def run_debate(question, args):
                 others = contexts[:i] + contexts[i + 1:]
                 context.append(debate_message(others, question, 2 * rnd - 1, args.prompt))
             model, api_base = args.agent_models[i] if args.agent_models else (None, None)
+            if args.round_models:   # Multiagent Finetuning: generator in round 1, critic after
+                model = args.round_models[0 if rnd == 0 else 1][i]
             context.append(chat(context, args, model, api_base))
     return contexts
 
@@ -132,7 +134,13 @@ def parse_mix(mix, n_agents):
 def run_samples(question, args):
     """N independent single answers (no discussion)."""
     first = {"role": "user", "content": INITIAL_PROMPT.format(question)}
-    return [[dict(first), chat([first], args)] for _ in range(args.agents)]
+    models = args.sample_models or [None]   # cycle over several models (e.g. the 3 generators)
+    out = []
+    for k in range(args.agents):
+        m = models[k % len(models)]
+        model, api_base = m.split("@", 1) if m and "@" in m else (m, None)   # 'name@url' for mixed teams
+        out.append([dict(first), chat([first], args, model, api_base)])
+    return out
 
 
 def main():
@@ -148,12 +156,20 @@ def main():
     p.add_argument("--prompt", choices=["paper", "stubborn"], default="paper")
     p.add_argument("--mix", default="",
                    help="per-agent models for mixed debates: 'name@url,name@url,...'")
+    p.add_argument("--round_models", default="",
+                   help="per-agent models for round 1 and later rounds: 'g1,g2,g3;c1,c2,c3'")
+    p.add_argument("--sample_models", default="",
+                   help="sample mode: models to cycle over, e.g. 'g1,g2,g3' or 'qwen@url,phi@url'")
     p.add_argument("--workers", type=int, default=32)
     p.add_argument("--data", default=os.path.join(
         HERE, "../../grade-school-math/grade_school_math/data/test.jsonl"))
     p.add_argument("--out", required=True)
     args = p.parse_args()
     args.agent_models = parse_mix(args.mix, args.agents)
+    args.round_models = [r.split(",") for r in args.round_models.split(";")] if args.round_models else None
+    if args.round_models and any(len(r) != args.agents for r in args.round_models):
+        raise ValueError("--round_models needs one model per agent for both parts")
+    args.sample_models = args.sample_models.split(",") if args.sample_models else None
 
     # Same question selection as the paper: seed 0, shuffle, take the first N.
     random.seed(args.seed)

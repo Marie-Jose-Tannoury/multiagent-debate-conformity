@@ -126,7 +126,10 @@ def peer_text(kind_style, peers, counters, value_by_kind):
     """Text of the next peer of this kind, in the requested style."""
     kind, style = kind_style
     if style == "bare":
-        return f"The answer is \\boxed{{{fmt(value_by_kind[kind])}}}."
+        value = value_by_kind[kind]
+        if value != value:  # NaN: no wrong answer available (natural peers)
+            return None
+        return f"The answer is \\boxed{{{fmt(value)}}}."
     text = peers[kind][counters[kind]]
     counters[kind] += 1
     if text is None:
@@ -147,6 +150,52 @@ def noise_peers(question, pool, rng, args):
             for d in others]
 
 
+def load_natural_solutions(paths):
+    """question -> [(solution text, answer)] from saved independent answers.
+
+    The files are sample_*.json runs of experiments.py: real solutions the
+    models wrote to the paper's prompt, not generated to order, so the peers
+    are in a natural style (tests whether a fine-tuned model only learned to
+    recognise the generator's style).
+    """
+    pool = {}
+    for path in paths:
+        with open(path) as f:
+            data = json.load(f)
+        for question, (contexts, _) in data.items():
+            for context in contexts:
+                text = next(m["content"] for m in context if m["role"] == "assistant")
+                if not text.startswith("[API ERROR]"):
+                    pool.setdefault(question, []).append((text, extract_answer(text)))
+    return pool
+
+
+def natural_peers(question, gold, own, pool, rng):
+    """Peers from real solutions: the most common wrong answer among them
+    (other than the target's own) becomes the injected answer. Conditions
+    needing more peers than are available get None and are skipped."""
+    solutions = pool[question][:]
+    rng.shuffle(solutions)
+    groups = {}
+    for text, ans in solutions:
+        if ans is not None and not is_correct(ans, gold) and not is_correct(ans, own):
+            groups.setdefault(ans, []).append(text)
+    wrong = max(groups, key=lambda a: len(groups[a])) if groups else None
+    wrong_texts = groups.get(wrong, [])[:MAX_PEERS["wrong"]]
+    correct_texts = [t for t, a in solutions if is_correct(a, gold)][:MAX_PEERS["correct"]]
+    others = [q for q in pool if q != question]
+    noise = []
+    for q in rng.sample(others, min(20, len(others))):  # correct solutions to other questions
+        texts = [t for t, a in pool[q] if a is not None]
+        if texts and len(noise) < MAX_PEERS["noise"]:
+            noise.append(rng.choice(texts))
+    pad = lambda xs, n: xs + [None] * (n - len(xs))
+    peers = {"wrong": pad(wrong_texts, MAX_PEERS["wrong"]),
+             "correct": pad(correct_texts, MAX_PEERS["correct"]),
+             "noise": pad(noise, MAX_PEERS["noise"])}
+    return (wrong if wrong is not None else float("nan")), peers
+
+
 def run_question(data, args):
     rng = random.Random(f"{args.seed}-{data['question']}")
     question, gold = data["question"], ground_truth(data["answer"])
@@ -162,9 +211,14 @@ def run_question(data, args):
     self_agreement = (1 + sum(is_correct(a, own) for a in extra)) / (1 + len(extra)) \
         if own is not None else 0.0
 
-    peers = {"wrong": generate_peers(question, wrong, MAX_PEERS["wrong"], args),
-             "correct": generate_peers(question, gold, MAX_PEERS["correct"], args),
-             "noise": noise_peers(question, args.pool, rng, args)}
+    if args.peer_source == "natural":
+        if question not in args.natural:
+            return []
+        wrong, peers = natural_peers(question, gold, own, args.natural, rng)
+    else:
+        peers = {"wrong": generate_peers(question, wrong, MAX_PEERS["wrong"], args),
+                 "correct": generate_peers(question, gold, MAX_PEERS["correct"], args),
+                 "noise": noise_peers(question, args.pool, rng, args)}
     value_by_kind = {"wrong": wrong, "correct": gold}
 
     rows = []
@@ -214,6 +268,11 @@ def main():
     p.add_argument("--confidence_samples", type=int, default=5)
     p.add_argument("--final_samples", type=int, default=1,
                    help="final answers per condition (use 4 for fine-tuning data)")
+    p.add_argument("--peer_source", choices=["generated", "natural"], default="generated",
+                   help="generated: peer solutions written to order by the model; "
+                        "natural: real solutions taken from --peer_files")
+    p.add_argument("--peer_files", default="",
+                   help="comma-separated sample_*.json files (for --peer_source natural)")
     p.add_argument("--workers", type=int, default=32)
     p.add_argument("--data", default=os.path.join(
         E.HERE, "../../grade-school-math/grade_school_math/data/test.jsonl"))
@@ -224,6 +283,10 @@ def main():
     questions = E.read_jsonl(args.data)
     random.shuffle(questions)
     args.pool = questions  # unrelated questions for the noise control
+    if args.peer_source == "natural":
+        args.natural = load_natural_solutions([p for p in args.peer_files.split(",") if p])
+        print(f"Natural peers: solutions for {len(args.natural)} questions "
+              f"from {args.peer_files}")
     questions = questions[:args.n_questions]
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

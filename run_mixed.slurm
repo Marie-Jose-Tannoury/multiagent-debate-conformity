@@ -15,6 +15,9 @@ WORK=${WORK:-$HOME/debate_project}
 OUT="runs/mixed"
 cd "$WORK"
 module load python/3.11.13
+# Some GPU nodes lack libbz2 (needed when vLLM / transformers start);
+# setup copies it into $WORK/lib.
+export LD_LIBRARY_PATH="${WORK:-$HOME/debate_project}/lib:$LD_LIBRARY_PATH"
 
 # 1. Two servers sharing the GPU. Phi-3.5-mini needs more memory for long
 #    conversations (no grouped-query attention), so it gets the larger share.

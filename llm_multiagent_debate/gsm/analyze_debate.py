@@ -49,7 +49,13 @@ def ground_truth(answer_text):
 
 
 def is_correct(pred, gold):
-    return pred is not None and gold is not None and abs(pred - gold) < 1e-6
+    """Exact match; for non-integer gold answers (some GSM-Hard targets),
+    also accept the answer rounded to 2 decimals."""
+    if pred is None or gold is None:
+        return False
+    if abs(pred - gold) < 1e-6:
+        return True
+    return not float(gold).is_integer() and round(pred, 2) == round(gold, 2)
 
 
 def majority(preds):
@@ -63,11 +69,11 @@ def mean_se(values):
     return 100 * values.mean(), 100 * values.std(ddof=1) / np.sqrt(len(values))
 
 
-def main(path):
+def load(path):
+    """One (answers[agent][round], gold) pair per question."""
     with open(path) as f:
         data = json.load(f)
-
-    rows = []  # one per question: answers[agent][round], gold
+    rows = []
     for question, (agent_contexts, answer_text) in data.items():
         gold = ground_truth(answer_text)
         answers = []
@@ -75,6 +81,11 @@ def main(path):
             replies = [m["content"] for m in context if m["role"] == "assistant"]
             answers.append([extract_answer(r) for r in replies])
         rows.append((answers, gold))
+    return rows
+
+
+def main(path):
+    rows = load(path)
 
     n_questions = len(rows)
     n_agents = len(rows[0][0])
@@ -123,6 +134,18 @@ def main(path):
         if counts["CW"] + counts["CC"]:
             rate = 100 * counts["CW"] / (counts["CW"] + counts["CC"])
             print(f"    {rate:.1f}% of correct answers were abandoned")
+
+    # --- Per agent (agents can be different models in mixed debates) -------
+    if n_rounds > 1:
+        print("\nPer agent (first round -> last round):")
+        for i in range(n_agents):
+            first = [is_correct(answers[i][0], gold) for answers, gold in rows]
+            last = [is_correct(answers[i][-1], gold) for answers, gold in rows]
+            cw = sum(f and not l for f, l in zip(first, last))
+            wc = sum(l and not f for f, l in zip(first, last))
+            print(f"  Agent {i}: {100 * np.mean(first):5.1f}% -> {100 * np.mean(last):5.1f}%   "
+                  f"C->W {cw:3d}  W->C {wc:3d}  "
+                  f"(abandoned {100 * cw / max(1, sum(first)):.1f}% of its correct answers)")
 
     # --- Correct answer present but lost -----------------------------------
     present_r1 = [any(is_correct(a[0], gold) for a in answers) for answers, gold in rows]

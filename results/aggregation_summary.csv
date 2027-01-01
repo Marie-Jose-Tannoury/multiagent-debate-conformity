@@ -1,0 +1,91 @@
+file,method,accuracy,se,calls,vote_same_calls
+runs/Phi-3.5-mini-instruct/debate_a3_r4.json,final vote,82.0,1.72,12.0,84.0
+runs/Phi-3.5-mini-instruct/debate_a3_r4.json,round-1 vote,79.8,1.8,3.0,79.6
+runs/Phi-3.5-mini-instruct/debate_a3_r4.json,all-rounds vote,83.4,1.67,12.0,84.0
+runs/Phi-3.5-mini-instruct/debate_a3_r4.json,stability vote,82.2,1.71,12.0,84.0
+runs/Phi-3.5-mini-instruct/debate_a3_r4.json,adaptive,81.8,1.73,5.75,80.95
+runs/Phi-3.5-mini-instruct/debate_a3_r4.json,early stop,82.4,1.7,4.64,80.8
+runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json,final vote,74.0,1.96,12.0,78.4
+runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json,round-1 vote,69.0,2.07,3.0,68.4
+runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json,all-rounds vote,75.0,1.94,12.0,78.4
+runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json,stability vote,75.0,1.94,12.0,78.4
+runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json,adaptive,74.2,1.96,8.08,76.22
+runs/Qwen2.5-1.5B-Instruct/debate_a3_r4.json,early stop,74.8,1.94,6.56,74.27
+runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json,final vote,78.4,1.84,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json,round-1 vote,72.2,2.01,3.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json,all-rounds vote,80.6,1.77,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json,stability vote,78.2,1.85,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json,adaptive,79.4,1.81,7.5,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_accept05/debate_a3_r4.json,early stop,79.6,1.8,6.19,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json,final vote,78.8,1.83,12.0,81.8
+runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json,round-1 vote,73.6,1.97,3.0,71.6
+runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json,all-rounds vote,81.6,1.73,12.0,81.8
+runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json,stability vote,80.0,1.79,12.0,81.8
+runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json,adaptive,79.4,1.81,7.54,79.69
+runs/Qwen2.5-1.5B-Instruct-dpo_accept2/debate_a3_r4.json,early stop,79.6,1.8,6.07,78.12
+runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json,final vote,75.4,1.93,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json,round-1 vote,68.2,2.08,3.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json,all-rounds vote,78.0,1.85,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json,stability vote,76.2,1.91,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json,adaptive,75.0,1.94,7.88,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_acceptonly/debate_a3_r4.json,early stop,75.8,1.92,6.31,nan
+runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json,final vote,79.8,1.8,12.0,80.8
+runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json,round-1 vote,71.8,2.01,3.0,72.6
+runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json,all-rounds vote,81.8,1.73,12.0,80.8
+runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json,stability vote,80.2,1.78,12.0,80.8
+runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json,adaptive,79.8,1.8,7.41,78.37
+runs/Qwen2.5-1.5B-Instruct-dpo/debate_a3_r4.json,early stop,79.8,1.8,6.06,78.18
+runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json,final vote,76.4,1.9,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json,round-1 vote,73.4,1.98,3.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json,all-rounds vote,79.0,1.82,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json,stability vote,77.4,1.87,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json,adaptive,76.4,1.9,7.27,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_hold/debate_a3_r4.json,early stop,76.6,1.9,5.94,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json,final vote,73.4,1.98,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json,round-1 vote,67.2,2.1,3.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json,all-rounds vote,74.0,1.96,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json,stability vote,73.6,1.97,12.0,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json,adaptive,73.4,1.98,7.7,nan
+runs/Qwen2.5-1.5B-Instruct-dpo_lr5e5/debate_a3_r4.json,early stop,73.4,1.98,5.71,nan
+runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json,final vote,73.2,1.98,12.0,72.8
+runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json,round-1 vote,63.0,2.16,3.0,62.4
+runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json,all-rounds vote,73.8,1.97,12.0,72.8
+runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json,stability vote,73.8,1.97,12.0,72.8
+runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json,adaptive,73.0,1.99,8.53,72.23
+runs/Qwen2.5-1.5B-Instruct-maft/debate_a3_r4.json,early stop,73.6,1.97,6.86,70.49
+runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json,final vote,71.6,2.02,12.0,77.4
+runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json,round-1 vote,67.6,2.1,3.0,67.4
+runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json,all-rounds vote,75.8,1.92,12.0,77.4
+runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json,stability vote,73.8,1.97,12.0,77.4
+runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json,adaptive,72.0,2.01,8.08,75.28
+runs/Qwen2.5-1.5B-Instruct-rep2/debate_a3_r4.json,early stop,73.2,1.98,6.68,74.29
+runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json,final vote,73.2,1.98,12.0,71.6
+runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json,round-1 vote,66.0,2.12,3.0,65.2
+runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json,all-rounds vote,74.8,1.94,12.0,71.6
+runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json,stability vote,74.4,1.95,12.0,71.6
+runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json,adaptive,73.4,1.98,8.38,71.83
+runs/Qwen2.5-1.5B-Instruct-sft/debate_a3_r4.json,early stop,73.6,1.97,6.83,70.35
+runs/Qwen2.5-3B-Instruct/debate_a3_r4.json,final vote,88.4,1.43,12.0,88.8
+runs/Qwen2.5-3B-Instruct/debate_a3_r4.json,round-1 vote,87.6,1.48,3.0,86.2
+runs/Qwen2.5-3B-Instruct/debate_a3_r4.json,all-rounds vote,88.8,1.41,12.0,88.8
+runs/Qwen2.5-3B-Instruct/debate_a3_r4.json,stability vote,88.4,1.43,12.0,88.8
+runs/Qwen2.5-3B-Instruct/debate_a3_r4.json,adaptive,88.2,1.44,5.34,88.8
+runs/Qwen2.5-3B-Instruct/debate_a3_r4.json,early stop,88.2,1.44,4.4,88.08
+runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json,final vote,87.6,1.48,12.0,90.0
+runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json,round-1 vote,86.8,1.52,3.0,85.8
+runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json,all-rounds vote,87.4,1.49,12.0,90.0
+runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json,stability vote,87.6,1.48,12.0,90.0
+runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json,adaptive,87.4,1.49,5.34,88.2
+runs/Qwen2.5-3B-Instruct-dpo/debate_a3_r4.json,early stop,87.4,1.49,4.42,87.42
+runs/Qwen2.5-7B-Instruct/debate_a3_r4.json,final vote,92.2,1.2,12.0,92.6
+runs/Qwen2.5-7B-Instruct/debate_a3_r4.json,round-1 vote,92.4,1.19,3.0,92.2
+runs/Qwen2.5-7B-Instruct/debate_a3_r4.json,all-rounds vote,92.2,1.2,12.0,92.6
+runs/Qwen2.5-7B-Instruct/debate_a3_r4.json,stability vote,92.2,1.2,12.0,92.6
+runs/Qwen2.5-7B-Instruct/debate_a3_r4.json,adaptive,92.2,1.2,4.08,92.02
+runs/Qwen2.5-7B-Instruct/debate_a3_r4.json,early stop,92.2,1.2,3.54,92.09
+runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json,final vote,56.4,2.22,12.0,60.0
+runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json,round-1 vote,58.2,2.21,3.0,56.4
+runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json,all-rounds vote,56.4,2.22,12.0,60.0
+runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json,stability vote,56.2,2.22,12.0,60.0
+runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json,adaptive,56.4,2.22,6.65,58.8
+runs/Qwen2.5-7B-Instruct-gsmhard/debate_a3_r4.json,early stop,56.4,2.22,5.09,58.98
